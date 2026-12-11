@@ -645,6 +645,42 @@ section {
     letter-spacing: 0.8px;
 }
 
+/* Certificação principal (nível Professional): mais destaque que as demais. */
+.cert-flagship {
+    border-color: rgba(230, 57, 70, 0.55);
+    box-shadow: 0 0 45px rgba(255, 40, 50, 0.28);
+}
+
+.cert-flagship .red-top-bar {
+    height: 7px;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria), #fbbf24);
+}
+
+.cert-flagship .cert-featured-grid {
+    grid-template-columns: 230px 1fr;
+}
+
+.cert-flagship .cert-badge-wrap {
+    width: 200px;
+    height: 200px;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.55), 0 12px 38px rgba(255, 40, 50, 0.55);
+}
+
+.cert-flagship .cert-name {
+    font-size: 2rem;
+}
+
+.cert-pill-level {
+    background: rgba(251, 191, 36, 0.14);
+    color: #fcd34d;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+}
+
 .cert-validity {
     font-size: 0.82rem;
     color: #fca5a5;
@@ -2017,7 +2053,8 @@ body.modal-open {
    RESPONSIVIDADE
    ========================================================================== */
 @media (max-width: 960px) {
-    .cert-featured-grid {
+    .cert-featured-grid,
+    .cert-flagship .cert-featured-grid {
         grid-template-columns: 1fr;
         text-align: center;
     }
@@ -2110,8 +2147,15 @@ body.modal-open {
         width: 130px;
         height: 130px;
     }
+    .cert-flagship .cert-badge-wrap {
+        width: 160px;
+        height: 160px;
+    }
     .cert-name {
         font-size: 1.35rem;
+    }
+    .cert-flagship .cert-name {
+        font-size: 1.55rem;
     }
     .cert-metadata {
         flex-direction: column;

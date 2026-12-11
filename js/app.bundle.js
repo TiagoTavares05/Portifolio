@@ -14,7 +14,7 @@
   var pt_default = {
     meta: {
       title: "Tiago Tavares | Desenvolvedor de IA & AI Engineer \u2014 Google Cloud Certified",
-      description: "Portf\xF3lio de Tiago Freitas dos Santos Tavares \u2014 Desenvolvedor de IA | AI Engineer certificado pelo Google Cloud (Generative AI Leader & Gemini Enterprise Specialist). Especialista em Python, Google ADK, Agent Platform, MCP, RAG e GCP."
+      description: "Portf\xF3lio de Tiago Freitas dos Santos Tavares \u2014 Desenvolvedor de IA | AI Engineer certificado pelo Google Cloud (Professional Cloud Architect, Generative AI Leader & Gemini Enterprise Specialist). Especialista em Python, Google ADK, Agent Platform, MCP, RAG e GCP."
     },
     nav: {
       home: "In\xEDcio",
@@ -30,11 +30,12 @@
     },
     hero: {
       photoAlt: "Foto de Tiago Tavares",
-      sealTitle: "Google Cloud Certified \u2014 Generative AI Leader",
-      sealAlt: "Selo Google Cloud Generative AI Leader",
+      sealTitle: "Google Cloud Certified \u2014 Professional Cloud Architect",
+      sealAlt: "Selo Google Cloud Professional Cloud Architect",
       rolePrefix: "Desenvolvedor de IA //",
       phrases: [
         "Agentes Aut\xF4nomos com Google ADK & Gemini Enterprise",
+        "Google Cloud Certified: Professional Cloud Architect",
         "Google Cloud Certified: Generative AI Leader",
         "Servidores MCP, RAG & Integra\xE7\xE3o BigQuery",
         "Python \u2022 TypeScript \u2022 Google Cloud Agent Platform"
@@ -48,7 +49,7 @@
       tag: "// PERFIL & TRAJET\xD3RIA",
       title: "Sobre Mim",
       subtitle: "Desenvolvedor de IA & Arquitetura de Agentes no Google Cloud",
-      p1: "Sou <strong>Desenvolvedor de IA</strong> na <strong>Gentrop</strong> e graduando em Sistemas de Informa\xE7\xE3o pela UNISANTA, certificado oficialmente pelo Google Cloud como <strong>Generative AI Leader</strong> e <strong>Partner Specialist em Gemini Enterprise (Agent Development &amp; Deployment)</strong>.",
+      p1: "Sou <strong>Desenvolvedor de IA</strong> na <strong>Gentrop</strong> e graduando em Sistemas de Informa\xE7\xE3o pela UNISANTA, certificado oficialmente pelo Google Cloud como <strong>Professional Cloud Architect</strong>, <strong>Generative AI Leader</strong> e <strong>Partner Specialist em Gemini Enterprise (Agent Development &amp; Deployment)</strong>.",
       p2: "No meu dia a dia, projeto e desenvolvo sistemas multi-agentes em <strong>Python</strong> utilizando <strong>Google ADK (Agent Development Kit)</strong>, <strong>Google Cloud Agent Platform</strong> e <strong>Gemini Enterprise (Agentspace)</strong>. Construo servidores <strong>MCP (Model Context Protocol)</strong> customizados, fluxos de <strong>RAG</strong>, integra\xE7\xF5es com <strong>APIs REST e SQL (BigQuery)</strong>, al\xE9m de deploys serverless no GCP (<strong>Cloud Run, Cloud Scheduler, Secret Manager</strong>) e interfaces web com <strong>TypeScript, HTML e CSS</strong>.",
       metric1: "Credenciais Google Cloud & Gemini",
       metric2: "Orquestra\xE7\xE3o de Agentes em Produ\xE7\xE3o",
@@ -70,7 +71,11 @@
       modalClose: "Fechar modal",
       diplomaAlt: "Diploma Oficial Google Cloud Generative AI Leader - Tiago Tavares",
       agentDevAlt: "Certificado Gemini Enterprise Agent Development - Tiago Tavares",
-      deploymentAlt: "Certificado Gemini Enterprise Deployment - Tiago Tavares"
+      deploymentAlt: "Certificado Gemini Enterprise Deployment - Tiago Tavares",
+      professionalLevel: "\u2605 N\xCDVEL PROFESSIONAL",
+      pcaValidity: "V\xE1lido: Dez 2026 \u2013 Dez 2028",
+      pcaDesc: "Certifica\xE7\xE3o de n\xEDvel Professional do Google Cloud que comprova a capacidade de projetar, desenvolver e gerenciar arquiteturas de nuvem seguras, escal\xE1veis, resilientes e de alta disponibilidade no GCP, alinhadas aos objetivos de neg\xF3cio.",
+      pcaAlt: "Certificado Google Cloud Professional Cloud Architect - Tiago Tavares"
     },
     exp: {
       tag: "// TRAJET\xD3RIA & IMPACTO",
@@ -182,14 +187,14 @@
         unavailable: "Contato indispon\xEDvel no momento. Tente pelo LinkedIn ou e-mail."
       }
     },
-    footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 Desenvolvedor de IA | Google Cloud Certified Generative AI Leader"
+    footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"
   };
 
   // data/i18n/en.json
   var en_default = {
     meta: {
       title: "Tiago Tavares | AI Developer & AI Engineer \u2014 Google Cloud Certified",
-      description: "Portfolio of Tiago Freitas dos Santos Tavares \u2014 AI Developer | Google Cloud certified AI Engineer (Generative AI Leader & Gemini Enterprise Specialist). Specialized in Python, Google ADK, Agent Platform, MCP, RAG and GCP."
+      description: "Portfolio of Tiago Freitas dos Santos Tavares \u2014 AI Developer | Google Cloud certified AI Engineer (Professional Cloud Architect, Generative AI Leader & Gemini Enterprise Specialist). Specialized in Python, Google ADK, Agent Platform, MCP, RAG and GCP."
     },
     nav: {
       home: "Home",
@@ -205,11 +210,12 @@
     },
     hero: {
       photoAlt: "Photo of Tiago Tavares",
-      sealTitle: "Google Cloud Certified \u2014 Generative AI Leader",
-      sealAlt: "Google Cloud Generative AI Leader badge",
+      sealTitle: "Google Cloud Certified \u2014 Professional Cloud Architect",
+      sealAlt: "Google Cloud Professional Cloud Architect badge",
       rolePrefix: "AI Developer //",
       phrases: [
         "Autonomous Agents with Google ADK & Gemini Enterprise",
+        "Google Cloud Certified: Professional Cloud Architect",
         "Google Cloud Certified: Generative AI Leader",
         "MCP Servers, RAG & BigQuery Integration",
         "Python \u2022 TypeScript \u2022 Google Cloud Agent Platform"
@@ -223,7 +229,7 @@
       tag: "// PROFILE & JOURNEY",
       title: "About Me",
       subtitle: "AI Developer & Agent Architecture on Google Cloud",
-      p1: "I'm an <strong>AI Developer</strong> at <strong>Gentrop</strong> and an Information Systems undergraduate at UNISANTA, officially certified by Google Cloud as a <strong>Generative AI Leader</strong> and <strong>Partner Specialist in Gemini Enterprise (Agent Development &amp; Deployment)</strong>.",
+      p1: "I'm an <strong>AI Developer</strong> at <strong>Gentrop</strong> and an Information Systems undergraduate at UNISANTA, officially certified by Google Cloud as a <strong>Professional Cloud Architect</strong>, <strong>Generative AI Leader</strong> and <strong>Partner Specialist in Gemini Enterprise (Agent Development &amp; Deployment)</strong>.",
       p2: "Day to day, I design and build multi-agent systems in <strong>Python</strong> using <strong>Google ADK (Agent Development Kit)</strong>, <strong>Google Cloud Agent Platform</strong> and <strong>Gemini Enterprise (Agentspace)</strong>. I build custom <strong>MCP (Model Context Protocol)</strong> servers, <strong>RAG</strong> pipelines, integrations with <strong>REST APIs and SQL (BigQuery)</strong>, serverless deployments on GCP (<strong>Cloud Run, Cloud Scheduler, Secret Manager</strong>) and web interfaces with <strong>TypeScript, HTML and CSS</strong>.",
       metric1: "Google Cloud & Gemini Credentials",
       metric2: "Agent Orchestration in Production",
@@ -245,7 +251,11 @@
       modalClose: "Close dialog",
       diplomaAlt: "Official Google Cloud Generative AI Leader certificate - Tiago Tavares",
       agentDevAlt: "Gemini Enterprise Agent Development certificate - Tiago Tavares",
-      deploymentAlt: "Gemini Enterprise Deployment certificate - Tiago Tavares"
+      deploymentAlt: "Gemini Enterprise Deployment certificate - Tiago Tavares",
+      professionalLevel: "\u2605 PROFESSIONAL LEVEL",
+      pcaValidity: "Valid: Dec 2026 \u2013 Dec 2028",
+      pcaDesc: "Professional-level Google Cloud certification demonstrating the ability to design, develop and manage secure, scalable, resilient and highly available cloud architectures on GCP, aligned with business goals.",
+      pcaAlt: "Google Cloud Professional Cloud Architect certificate - Tiago Tavares"
     },
     exp: {
       tag: "// JOURNEY & IMPACT",
@@ -357,7 +367,7 @@
         unavailable: "Contact is unavailable right now. Please reach out via LinkedIn or email."
       }
     },
-    footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 AI Developer | Google Cloud Certified Generative AI Leader"
+    footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 AI Developer | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"
   };
 
   // js/dal/DataSource.js
