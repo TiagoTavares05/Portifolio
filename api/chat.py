@@ -94,5 +94,7 @@ class ChatHandler(BaseHTTPRequestHandler):
         return
 
 
-# Nome exigido pela Vercel para funções Python baseadas em BaseHTTPRequestHandler.
-handler = ChatHandler
+# A Vercel só reconhece a função se existir uma *classe* chamada `handler` no arquivo
+# (um alias `handler = ChatHandler` não é detectado e o deploy falha).
+class handler(ChatHandler):  # noqa: N801
+    """Ponto de entrada da Vercel Function."""

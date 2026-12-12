@@ -90,7 +90,13 @@ def test_internal_errors_do_not_leak_details(settings, agent):
     assert (status, data) == (500, {"error": "internal"})
 
 
-def test_vercel_entrypoint_name():
+def test_vercel_entrypoint_is_a_class_named_handler():
+    """A Vercel detecta a função procurando `class handler` no código-fonte."""
+    import ast
+    import inspect
+
     import chat
 
-    assert chat.handler is chat.ChatHandler
+    tree = ast.parse(inspect.getsource(chat))
+    assert any(isinstance(node, ast.ClassDef) and node.name == "handler" for node in tree.body)
+    assert issubclass(chat.handler, chat.ChatHandler)

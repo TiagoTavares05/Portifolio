@@ -3,7 +3,7 @@
     "functions": {
         "api/chat.py": {
             "maxDuration": 30,
-            "excludeFiles": "{img/**,cv/**,css/**,js/**,data/**,index.html,node_modules/**,tests/**,scripts/**,.env*}"
+            "excludeFiles": "{img/**,cv/**,css/**,js/**,data/**,index.html,node_modules/**,tests/**,scripts/**,skills/**,docs/**,.github/**,.pytest_cache/**,pytest.ini,requirements-dev.txt,.env*}"
         }
     }
 }
