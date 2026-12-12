@@ -723,16 +723,37 @@
       TOO_LONG: "message_too_long",
       BUSY: "busy",
       NETWORK: "network",
+      TIMEOUT: "timeout",
+      RATE_LIMITED: "rate_limited",
+      DAILY_LIMIT: "daily_limit",
+      UNAVAILABLE: "unavailable",
       UNKNOWN: "unknown"
     });
+    /** Tempo máximo de espera no navegador (o servidor desiste em ~25 s). */
+    static REQUEST_TIMEOUT_MS = 35e3;
+    /** Espera antes de repetir uma falha de rede (uma única vez). */
+    static NETWORK_RETRY_DELAY_MS = 1200;
+    /** Códigos que a UI sabe mostrar como vieram do servidor. */
+    static #DISPLAYED = /* @__PURE__ */ new Set(["empty_message", "message_too_long", "rate_limited", "daily_limit", "timeout", "unavailable", "busy"]);
     #endpoint;
     #fetch;
+    #sleep;
+    #timeoutMs;
     #history = [];
     #busy = false;
-    /** @param {{ endpoint?: string, fetchImpl?: typeof fetch }} [options] */
-    constructor({ endpoint = "/api/chat", fetchImpl = globalThis.fetch?.bind(globalThis) } = {}) {
+    /**
+     * @param {{ endpoint?: string, fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>, timeoutMs?: number }} [options]
+     */
+    constructor({
+      endpoint = "/api/chat",
+      fetchImpl = globalThis.fetch?.bind(globalThis),
+      sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+      timeoutMs = _ChatService.REQUEST_TIMEOUT_MS
+    } = {}) {
       this.#endpoint = endpoint;
       this.#fetch = fetchImpl;
+      this.#sleep = sleep;
+      this.#timeoutMs = timeoutMs;
     }
     get isBusy() {
       return this.#busy;
@@ -748,6 +769,19 @@
       if (message.length > _ChatService.MAX_MESSAGE_LENGTH) return _ChatService.Errors.TOO_LONG;
       return null;
     }
+    /**
+     * Converte qualquer resposta de erro (JSON do servidor, HTML de proxy, status solto)
+     * num código que a UI sabe mostrar. Nunca devolve um código desconhecido.
+     */
+    static toDisplayError(status, data) {
+      const code = typeof data?.error === "string" ? data.error : "";
+      if (_ChatService.#DISPLAYED.has(code)) return code;
+      if (status === 429) return _ChatService.Errors.RATE_LIMITED;
+      if (status === 504) return _ChatService.Errors.TIMEOUT;
+      if (status === 502 || status === 503) return _ChatService.Errors.BUSY;
+      if (status === 404 || status === 405) return _ChatService.Errors.UNAVAILABLE;
+      return _ChatService.Errors.UNKNOWN;
+    }
     /** @returns {Promise<{ ok: true, reply: string } | { ok: false, error: string }>} */
     async ask(text) {
       const error = this.validate(text);
@@ -756,25 +790,44 @@
       const message = String(text).trim();
       this.#busy = true;
       try {
-        let response;
-        try {
-          response = await this.#fetch(this.#endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message, history: this.#history.slice(-_ChatService.MAX_HISTORY) })
-          });
-        } catch {
-          return { ok: false, error: _ChatService.Errors.NETWORK };
+        let result = await this.#post(message, this.#history.slice(-_ChatService.MAX_HISTORY));
+        if (result.kind === "network") {
+          await this.#sleep(_ChatService.NETWORK_RETRY_DELAY_MS);
+          result = await this.#post(message, this.#history.slice(-_ChatService.MAX_HISTORY));
         }
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || typeof data.reply !== "string") {
-          return { ok: false, error: typeof data.error === "string" ? data.error : _ChatService.Errors.UNKNOWN };
+        if (result.kind === "error" && result.data?.error === "invalid_history") {
+          this.#history = [];
+          result = await this.#post(message, []);
         }
-        this.#history.push({ role: "user", text: message }, { role: "model", text: data.reply, sig: data.sig });
+        if (result.kind === "network") return { ok: false, error: _ChatService.Errors.NETWORK };
+        if (result.kind === "timeout") return { ok: false, error: _ChatService.Errors.TIMEOUT };
+        if (result.kind === "error") return { ok: false, error: _ChatService.toDisplayError(result.status, result.data) };
+        const { reply, sig } = result.data;
+        this.#history.push({ role: "user", text: message }, { role: "model", text: reply, sig });
         this.#history = this.#history.slice(-_ChatService.MAX_HISTORY);
-        return { ok: true, reply: data.reply };
+        return { ok: true, reply };
       } finally {
         this.#busy = false;
+      }
+    }
+    /** Uma chamada HTTP, classificada em ok | error | network | timeout. Nunca lança. */
+    async #post(message, history) {
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), this.#timeoutMs) : null;
+      try {
+        const response = await this.#fetch(this.#endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, history }),
+          signal: controller?.signal
+        });
+        const data = await response.json().catch(() => ({}));
+        if (response.ok && typeof data?.reply === "string" && data.reply) return { kind: "ok", data };
+        return { kind: "error", status: response.status, data };
+      } catch (error) {
+        return { kind: error?.name === "AbortError" ? "timeout" : "network" };
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
     reset() {

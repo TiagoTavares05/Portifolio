@@ -201,6 +201,7 @@ describe("ChatService", () => {
 
     test("falha de rede vira erro 'network'", async () => {
         const service = new ChatService({
+            sleep: async () => {},
             fetchImpl: async () => {
                 throw new TypeError("offline");
             },
@@ -219,5 +220,76 @@ describe("ChatService", () => {
         });
         for (let i = 0; i < 10; i++) await service.ask(`q${i}`);
         assert.equal(last.history.length, ChatService.MAX_HISTORY);
+    });
+    test("repete uma vez quando a rede oscila", async () => {
+        let calls = 0;
+        const waits = [];
+        const service = new ChatService({
+            sleep: async (ms) => waits.push(ms),
+            fetchImpl: async () => {
+                if (calls++ === 0) throw new TypeError("oscilou");
+                return { ok: true, status: 200, json: async () => ({ reply: "ok", sig: "s" }) };
+            },
+        });
+        assert.deepEqual(await service.ask("Oi"), { ok: true, reply: "ok" });
+        assert.equal(calls, 2);
+        assert.deepEqual(waits, [ChatService.NETWORK_RETRY_DELAY_MS]);
+    });
+
+    test("desiste depois do tempo limite com erro de timeout", async () => {
+        const service = new ChatService({
+            timeoutMs: 10,
+            fetchImpl: (_url, init) =>
+                new Promise((_resolve, reject) =>
+                    init.signal.addEventListener("abort", () => reject(Object.assign(new Error("x"), { name: "AbortError" }))),
+                ),
+        });
+        assert.deepEqual(await service.ask("Oi"), { ok: false, error: ChatService.Errors.TIMEOUT });
+        assert.equal(service.isBusy, false);
+    });
+
+    test("histórico rejeitado: recomeça a conversa e pergunta de novo", async () => {
+        const bodies = [];
+        const service = new ChatService({
+            fetchImpl: async (_url, init) => {
+                const body = JSON.parse(init.body);
+                bodies.push(body);
+                if (bodies.length === 2 && body.history.length) {
+                    return { ok: false, status: 400, json: async () => ({ error: "invalid_history" }) };
+                }
+                return { ok: true, status: 200, json: async () => ({ reply: "r" + bodies.length, sig: "s" }) };
+            },
+        });
+        await service.ask("primeira");
+        assert.deepEqual(await service.ask("segunda"), { ok: true, reply: "r3" });
+        assert.deepEqual(bodies[2].history, []);
+        assert.deepEqual(service.history.map((t) => t.text), ["segunda", "r3"]);
+    });
+
+    test("todo erro vira uma mensagem conhecida, mesmo sem JSON", async () => {
+        const cases = [
+            [500, { error: "internal" }, "unknown"],
+            [502, { error: "empty_reply" }, "busy"],
+            [503, { error: "busy" }, "busy"],
+            [503, { error: "unavailable" }, "unavailable"],
+            [504, null, "timeout"],
+            [429, null, "rate_limited"],
+            [404, null, "unavailable"],
+            [403, { error: "forbidden_origin" }, "unknown"],
+            [200, { reply: "" }, "unknown"],
+        ];
+        for (const [status, body, expected] of cases) {
+            const service = new ChatService({
+                fetchImpl: async () => ({
+                    ok: status < 400,
+                    status,
+                    json: async () => {
+                        if (body === null) throw new SyntaxError("html");
+                        return body;
+                    },
+                }),
+            });
+            assert.deepEqual(await service.ask("Oi"), { ok: false, error: expected }, `status ${status}`);
+        }
     });
 });

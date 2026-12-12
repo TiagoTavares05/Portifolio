@@ -16,6 +16,7 @@ from .bll import (
     OriginPolicy,
     PromptGuard,
     RateLimiter,
+    RetryPolicy,
 )
 from .config import Settings
 from .dal import MarkdownProfileRepository, UpstashCounterStore
@@ -47,6 +48,7 @@ def build_chat_service(settings: Settings, agent: LlmAgent | None = None) -> Cha
         runner=AdkAgentRunner(agent or build_agent(settings), timeout_s=settings.timeout_s),
         signer=signer,
         available=settings.has_credentials,
+        retry=RetryPolicy(max_attempts=settings.max_attempts, total_budget_s=settings.timeout_s),
     )
 
 
