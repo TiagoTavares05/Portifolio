@@ -233,9 +233,6 @@ do visitante.
 
 ## Créditos de imagens
 
-- **Máscara (render 3D):** Stardemy. **Lua (fan art):** Jonathan
-  ([@lidrol14](https://www.instagram.com/lidrol14/)). Usadas com permissão dos autores, com crédito
-  no site.
 - Zelda, Majora's Mask, Pokémon e as demais referências a jogos são marcas da Nintendo / The Pokémon
   Company. As referências a Slipknot e ao São Paulo FC pertencem aos seus donos. Este é um site pessoal
   e não comercial, feito como homenagem.
