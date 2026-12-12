@@ -13,7 +13,8 @@
         "contact": "Contato",
         "openMenu": "Abrir menu",
         "closeMenu": "Fechar menu",
-        "switchLanguage": "Idioma: português. Mudar para inglês"
+        "switchLanguage": "Idioma: português. Mudar para inglês",
+        "agent": "✦ Agente ADK"
     },
     "hero": {
         "photoAlt": "Foto de Tiago Tavares",
@@ -30,7 +31,8 @@
         "bio": "Arquitetando e orquestrando agentes de Inteligência Artificial em <strong>Python</strong> no <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, servidores <strong>MCP</strong>, <strong>RAG</strong> e <strong>BigQuery</strong>).",
         "ctaProjects": "Explorar Projetos",
         "ctaCvPt": "📄 Currículo (PT-BR)",
-        "ctaCvEn": "🌐 Resume (EN)"
+        "ctaCvEn": "🌐 Resume (EN)",
+        "ctaAgent": "Converse com meu Agente de IA"
     },
     "about": {
         "tag": "// PERFIL & TRAJETÓRIA",

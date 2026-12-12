@@ -15,9 +15,15 @@ export class ChatWidget extends Component {
     #counter;
     #send;
 
-    /** @param {{ service: import("../../bll/ChatService.js").ChatService, i18n: any }} deps */
-    constructor(root, { service, i18n }) {
+    #triggers;
+
+    /**
+     * @param {{ service: import("../../bll/ChatService.js").ChatService, i18n: any, triggers?: Element[] }} deps
+     *   triggers: botões fora do widget que abrem o chat (navbar, topo do site).
+     */
+    constructor(root, { service, i18n, triggers = [] }) {
         super(root);
+        this.#triggers = triggers;
         this.#service = service;
         this.#i18n = i18n;
         this.#toggle = this.$(".chat-toggle");
@@ -32,6 +38,12 @@ export class ChatWidget extends Component {
     mount() {
         if (this.#input) this.#input.maxLength = this.#service.constructor.MAX_MESSAGE_LENGTH;
         this.listen(this.#toggle, "click", () => this.#setOpen(this.#panel.hidden));
+        this.#triggers.forEach((trigger) =>
+            this.listen(trigger, "click", (event) => {
+                event.preventDefault();
+                this.#setOpen(true);
+            })
+        );
         this.listen(this.$(".chat-close"), "click", () => this.#setOpen(false));
         this.listen(this.root, "keydown", (event) => {
             if (event.key === "Escape" && !this.#panel.hidden) this.#setOpen(false);

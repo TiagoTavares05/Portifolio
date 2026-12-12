@@ -102,7 +102,12 @@ class PortfolioApp {
         if (location.protocol.startsWith("http")) {
             this.#mount(this.#doc.getElementById("chatWidget"), (el) => {
                 el.hidden = false;
-                return new ChatWidget(el, { service: new ChatService(), i18n: this.#i18n });
+                this.#doc.querySelectorAll("[data-chat-only]").forEach((node) => (node.hidden = false));
+                return new ChatWidget(el, {
+                    service: new ChatService(),
+                    i18n: this.#i18n,
+                    triggers: [...this.#doc.querySelectorAll("[data-chat-open]")],
+                });
             });
         }
     }

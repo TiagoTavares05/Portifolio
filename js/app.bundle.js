@@ -26,7 +26,8 @@
       contact: "Contato",
       openMenu: "Abrir menu",
       closeMenu: "Fechar menu",
-      switchLanguage: "Idioma: portugu\xEAs. Mudar para ingl\xEAs"
+      switchLanguage: "Idioma: portugu\xEAs. Mudar para ingl\xEAs",
+      agent: "\u2726 Agente ADK"
     },
     hero: {
       photoAlt: "Foto de Tiago Tavares",
@@ -43,7 +44,8 @@
       bio: "Arquitetando e orquestrando agentes de Intelig\xEAncia Artificial em <strong>Python</strong> no <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, servidores <strong>MCP</strong>, <strong>RAG</strong> e <strong>BigQuery</strong>).",
       ctaProjects: "Explorar Projetos",
       ctaCvPt: "\u{1F4C4} Curr\xEDculo (PT-BR)",
-      ctaCvEn: "\u{1F310} Resume (EN)"
+      ctaCvEn: "\u{1F310} Resume (EN)",
+      ctaAgent: "Converse com meu Agente de IA"
     },
     about: {
       tag: "// PERFIL & TRAJET\xD3RIA",
@@ -232,7 +234,8 @@
       contact: "Contact",
       openMenu: "Open menu",
       closeMenu: "Close menu",
-      switchLanguage: "Language: English. Switch to Portuguese"
+      switchLanguage: "Language: English. Switch to Portuguese",
+      agent: "\u2726 ADK Agent"
     },
     hero: {
       photoAlt: "Photo of Tiago Tavares",
@@ -249,7 +252,8 @@
       bio: "Designing and orchestrating Artificial Intelligence agents in <strong>Python</strong> on <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, <strong>MCP</strong> servers, <strong>RAG</strong> and <strong>BigQuery</strong>).",
       ctaProjects: "Explore Projects",
       ctaCvPt: "\u{1F4C4} CV (PT-BR)",
-      ctaCvEn: "\u{1F310} Resume (EN)"
+      ctaCvEn: "\u{1F310} Resume (EN)",
+      ctaAgent: "Chat with my AI Agent"
     },
     about: {
       tag: "// PROFILE & JOURNEY",
@@ -1379,9 +1383,14 @@
     #input;
     #counter;
     #send;
-    /** @param {{ service: import("../../bll/ChatService.js").ChatService, i18n: any }} deps */
-    constructor(root, { service, i18n }) {
+    #triggers;
+    /**
+     * @param {{ service: import("../../bll/ChatService.js").ChatService, i18n: any, triggers?: Element[] }} deps
+     *   triggers: botões fora do widget que abrem o chat (navbar, topo do site).
+     */
+    constructor(root, { service, i18n, triggers = [] }) {
       super(root);
+      this.#triggers = triggers;
       this.#service = service;
       this.#i18n = i18n;
       this.#toggle = this.$(".chat-toggle");
@@ -1395,6 +1404,12 @@
     mount() {
       if (this.#input) this.#input.maxLength = this.#service.constructor.MAX_MESSAGE_LENGTH;
       this.listen(this.#toggle, "click", () => this.#setOpen(this.#panel.hidden));
+      this.#triggers.forEach(
+        (trigger) => this.listen(trigger, "click", (event) => {
+          event.preventDefault();
+          this.#setOpen(true);
+        })
+      );
       this.listen(this.$(".chat-close"), "click", () => this.#setOpen(false));
       this.listen(this.root, "keydown", (event) => {
         if (event.key === "Escape" && !this.#panel.hidden) this.#setOpen(false);
@@ -1529,7 +1544,12 @@
       if (location.protocol.startsWith("http")) {
         this.#mount(this.#doc.getElementById("chatWidget"), (el) => {
           el.hidden = false;
-          return new ChatWidget(el, { service: new ChatService(), i18n: this.#i18n });
+          this.#doc.querySelectorAll("[data-chat-only]").forEach((node) => node.hidden = false);
+          return new ChatWidget(el, {
+            service: new ChatService(),
+            i18n: this.#i18n,
+            triggers: [...this.#doc.querySelectorAll("[data-chat-open]")]
+          });
         });
       }
     }
