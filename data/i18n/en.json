@@ -196,7 +196,8 @@
             "network": "Can't reach the assistant. Check your connection.",
             "timeout": "The assistant took too long to answer. Please try again.",
             "unavailable": "The assistant is unavailable right now. Please use the contact form.",
-            "unknown": "Something went wrong. Please try again shortly."
+            "unknown": "Something went wrong. Please try again shortly.",
+            "busy": "Lots of questions right now. Please try again in a minute."
         }
     },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — AI Developer | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"

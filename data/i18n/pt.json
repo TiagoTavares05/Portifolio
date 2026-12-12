@@ -196,7 +196,8 @@
             "network": "Sem conexão com o assistente. Verifique sua internet.",
             "timeout": "O assistente demorou demais para responder. Tente de novo.",
             "unavailable": "O assistente está indisponível no momento. Use o formulário de contato.",
-            "unknown": "Algo deu errado. Tente de novo em instantes."
+            "unknown": "Algo deu errado. Tente de novo em instantes.",
+            "busy": "Muita gente perguntando agora. Tente de novo em um minuto."
         }
     },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"

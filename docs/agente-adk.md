@@ -1,7 +1,7 @@
 # Assistente de IA do portfólio (Google ADK)
 
-Um agente em Python com Google ADK, usando **Gemini 3.8 Flash** (camada gratuita do Google AI Studio)
-por padrão, responde perguntas sobre a carreira do Tiago num chat
+Um agente em Python com Google ADK, usando **Gemini 3.5 Flash-Lite** (camada gratuita do Google AI Studio), com o 3.5 Flash
+como reserva via `FallbackModel` do ADK, responde perguntas sobre a carreira do Tiago num chat
 flutuante do site. Ele roda como Vercel Function em `/api/chat`.
 
 ## Arquitetura

@@ -209,7 +209,8 @@
         network: "Sem conex\xE3o com o assistente. Verifique sua internet.",
         timeout: "O assistente demorou demais para responder. Tente de novo.",
         unavailable: "O assistente est\xE1 indispon\xEDvel no momento. Use o formul\xE1rio de contato.",
-        unknown: "Algo deu errado. Tente de novo em instantes."
+        unknown: "Algo deu errado. Tente de novo em instantes.",
+        busy: "Muita gente perguntando agora. Tente de novo em um minuto."
       }
     },
     footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"
@@ -414,7 +415,8 @@
         network: "Can't reach the assistant. Check your connection.",
         timeout: "The assistant took too long to answer. Please try again.",
         unavailable: "The assistant is unavailable right now. Please use the contact form.",
-        unknown: "Something went wrong. Please try again shortly."
+        unknown: "Something went wrong. Please try again shortly.",
+        busy: "Lots of questions right now. Please try again in a minute."
       }
     },
     footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 AI Developer | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"

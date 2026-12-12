@@ -17,6 +17,7 @@ class ErrorCode(str, Enum):
     RATE_LIMITED = "rate_limited"
     DAILY_LIMIT = "daily_limit"
     UNAVAILABLE = "unavailable"
+    BUSY = "busy"  # modelo sobrecarregado ou limite do provedor atingido
     EMPTY_REPLY = "empty_reply"
     TIMEOUT = "timeout"
     INTERNAL = "internal"
@@ -36,6 +37,7 @@ _STATUS = {
     ErrorCode.INTERNAL: 500,
     ErrorCode.EMPTY_REPLY: 502,
     ErrorCode.UNAVAILABLE: 503,
+    ErrorCode.BUSY: 503,
     ErrorCode.TIMEOUT: 504,
 }
 

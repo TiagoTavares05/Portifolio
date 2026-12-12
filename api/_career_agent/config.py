@@ -20,7 +20,10 @@ def _int(env: dict, name: str, default: int) -> int:
 class Settings:
     # Gemini Flash: tem camada gratuita no Google AI Studio. Claude continua suportado
     # (CHAT_MODEL=claude-haiku-5-5 + ANTHROPIC_API_KEY).
-    model: str = "gemini-3.8-flash"
+    # 3.5 Flash-Lite respondeu em 1-2 s nos testes; o 3.8 Flash vivia sobrecarregado ("high demand").
+    model: str = "gemini-3.5-flash-lite"
+    # Modelos tentados, em ordem, quando o principal falha por sobrecarga/limite (429, 5xx).
+    fallback_models: tuple[str, ...] = ("gemini-3.5-flash",)
     effort: str = "low"  # só Claude: pouco raciocínio, respostas curtas e rápidas
     temperature: float = 0.3  # só Gemini (o Haiku 5.5 rejeita sampling fora do padrão)
     max_output_tokens: int = 1024
@@ -46,6 +49,7 @@ class Settings:
         return cls(
             model=model,
             effort=env.get("CHAT_EFFORT") or cls.effort,
+            fallback_models=cls._fallbacks(model, env),
             history_secret=env.get("CHAT_HISTORY_SECRET", ""),
             allowed_origins=origins,
             rate_limit_per_ip=_int(env, "CHAT_RATE_LIMIT_PER_IP", cls.rate_limit_per_ip),
@@ -56,6 +60,12 @@ class Settings:
             redis_token=env.get("UPSTASH_REDIS_REST_TOKEN") or env.get("KV_REST_API_TOKEN"),
             has_credentials=cls.credentials_present(model, env),
         )
+
+    @classmethod
+    def _fallbacks(cls, model: str, env: dict) -> tuple[str, ...]:
+        if "CHAT_FALLBACK_MODELS" in env:
+            return tuple(m.strip() for m in env["CHAT_FALLBACK_MODELS"].split(",") if m.strip())
+        return cls.fallback_models if model.startswith("gemini-") else ()
 
     @property
     def is_claude(self) -> bool:

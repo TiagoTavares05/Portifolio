@@ -68,7 +68,11 @@ def test_guard_short_circuits_model(agent, fake_llm):
 def test_default_model_is_gemini_flash():
     settings = Settings()
     agent = CareerAgentFactory(settings, InstructionBuilder(StubProfiles()), PromptGuard()).create()
-    assert settings.model == "gemini-3.8-flash" and agent.model == "gemini-3.8-flash"
+    from google.adk.models import FallbackModel
+
+    assert settings.model == "gemini-3.5-flash-lite"
+    assert isinstance(agent.model, FallbackModel)
+    assert agent.model.models == ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
     assert agent.after_model_callback is not None and agent.before_model_callback is not None
 
 
@@ -96,3 +100,37 @@ def test_output_guard_runs_on_real_adk_pipeline(agent, fake_llm):
     assert reply == PromptGuard.REFUSAL
     reply = AdkAgentRunner(agent).run(ChatRequest("def f(x): return x"))  # o eco do modelo vira código
     assert reply == PromptGuard.REFUSAL
+
+
+def test_fallbacks_are_configurable_and_off_for_claude():
+    assert Settings.from_env({"CHAT_FALLBACK_MODELS": ""}).fallback_models == ()
+    assert Settings.from_env({"CHAT_FALLBACK_MODELS": "a, b"}).fallback_models == ("a", "b")
+    assert Settings.from_env({"CHAT_MODEL": "claude-haiku-5-5"}).fallback_models == ()
+    single = CareerAgentFactory(
+        Settings(fallback_models=()), InstructionBuilder(StubProfiles()), PromptGuard()
+    ).create()
+    assert single.model == "gemini-3.5-flash-lite"
+
+
+def test_fallback_model_switches_when_primary_is_overloaded(agent):
+    """O FallbackModel do ADK pula para o modelo reserva quando o principal responde 503."""
+    from typing import AsyncGenerator
+
+    from google.adk.models import BaseLlm, FallbackModel, LlmResponse
+    from google.genai import errors, types
+
+    class Overloaded(BaseLlm):
+        model: str = "primario"
+
+        async def generate_content_async(self, llm_request, stream=False) -> AsyncGenerator[LlmResponse, None]:
+            raise errors.ServerError(503, {"error": {"message": "high demand", "status": "UNAVAILABLE"}})
+            yield  # pragma: no cover
+
+    class Backup(BaseLlm):
+        model: str = "reserva"
+
+        async def generate_content_async(self, llm_request, stream=False) -> AsyncGenerator[LlmResponse, None]:
+            yield LlmResponse(content=types.Content(role="model", parts=[types.Part(text="resposta da reserva")]))
+
+    agent.model = FallbackModel(models=[Overloaded(), Backup()])
+    assert AdkAgentRunner(agent).run(ChatRequest("Onde ele trabalha?")) == "resposta da reserva"

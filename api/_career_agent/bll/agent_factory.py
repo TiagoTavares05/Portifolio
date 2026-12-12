@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from google.adk.agents import LlmAgent
-from google.adk.models import BaseLlm
+from google.adk.models import BaseLlm, FallbackModel
 from google.adk.models.anthropic_llm import AnthropicGenerateContentConfig, AnthropicLlm
 from google.genai import types
 
@@ -46,6 +46,10 @@ class CareerAgentFactory:
             # Integração nativa do ADK com a API da Anthropic (SDK oficial `anthropic`).
             # Lê ANTHROPIC_API_KEY do ambiente.
             return AnthropicLlm(model=self._settings.model, max_tokens=self._settings.max_output_tokens)
+        if self._settings.fallback_models:
+            # FallbackModel do ADK: se o principal responder 429/5xx (sobrecarga ou limite
+            # gratuito), a mesma pergunta vai para o próximo modelo da lista.
+            return FallbackModel(models=[self._settings.model, *self._settings.fallback_models])
         return self._settings.model
 
     def generate_config(self) -> types.GenerateContentConfig:

@@ -12,6 +12,17 @@ from .request_validator import ChatRequestValidator
 class ChatService:
     """Caso de uso "visitante faz uma pergunta": valida → limita → pergunta ao agente → assina."""
 
+    BUSY_STATUSES = frozenset({429, 500, 502, 503, 504})
+
+    @staticmethod
+    def provider_status(error: BaseException) -> int | None:
+        """Status HTTP de um erro do Gemini (`code`) ou da Anthropic (`status_code`)."""
+        for attr in ("code", "status_code"):
+            value = getattr(error, attr, None)
+            if isinstance(value, int):
+                return value
+        return None
+
     def __init__(
         self,
         *,
@@ -36,6 +47,10 @@ class ChatService:
             text = self._runner.run(request)
         except (TimeoutError, concurrent.futures.TimeoutError):
             raise ChatError(ErrorCode.TIMEOUT) from None
+        except Exception as error:
+            if self.provider_status(error) in self.BUSY_STATUSES:
+                raise ChatError(ErrorCode.BUSY) from None
+            raise
         if not text:
             raise ChatError(ErrorCode.EMPTY_REPLY)
         return ChatReply(text=text, signature=self._signer.sign(text))

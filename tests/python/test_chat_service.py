@@ -91,3 +91,30 @@ def test_real_runner_timeout_becomes_timeout_error(agent):
     with pytest.raises(ChatError) as error:
         service.ask(body(), "1.1.1.1")
     assert error.value.code is ErrorCode.TIMEOUT and time.monotonic() - start < 3
+
+
+class ProviderError(Exception):
+    def __init__(self, code):
+        super().__init__(f"status {code}")
+        self.code = code
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_provider_overload_becomes_busy(status):
+    service, _ = make_service(StubRunner(error=ProviderError(status)))
+    with pytest.raises(ChatError) as error:
+        service.ask(body(), "1.1.1.1")
+    assert error.value.code is ErrorCode.BUSY
+
+
+def test_other_provider_errors_bubble_up_as_internal():
+    service, _ = make_service(StubRunner(error=ProviderError(400)))
+    with pytest.raises(ProviderError):
+        service.ask(body(), "1.1.1.1")
+
+
+def test_real_gemini_error_status_is_read():
+    from google.genai.errors import ServerError
+
+    err = ServerError(503, {"error": {"message": "high demand", "status": "UNAVAILABLE"}})
+    assert ChatService.provider_status(err) == 503

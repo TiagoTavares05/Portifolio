@@ -26,7 +26,7 @@ toolset = SkillToolset(skills=[load_skill_from_dir(SKILLS / name) for name in ("
 
 agent = LlmAgent(
     name="dev_assistant",
-    model="gemini-3.8-flash",
+    model="gemini-3.5-flash-lite",
     instruction="Você ajuda o time de desenvolvimento. Use as skills disponíveis quando fizer sentido.",
     tools=[toolset],
 )
