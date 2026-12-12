@@ -16,6 +16,7 @@ export const bundleOptions = {
     bundle: true,
     format: "iife",
     target: "es2022",
+    minify: true,
     legalComments: "none",
     banner: { js: "/* Arquivo gerado por `npm run bundle` a partir de js/app.js. Não edite à mão. */" },
     logLevel: "info",
