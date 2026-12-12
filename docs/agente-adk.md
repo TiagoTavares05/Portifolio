@@ -70,7 +70,9 @@ py -3.13 -m venv .venv
 pip install -r requirements-dev.txt
 copy .env.example .env      # depois edite .env e cole sua GOOGLE_API_KEY
 python -m pytest            # testes (não usam a chave)
-python scripts\dev_server.py   # site + chat em http://localhost:3000
+npm ci; npm run build        # compila o site (Vite + TypeScript) em dist/
+python scripts\dev_server.py   # site compilado + chat em http://localhost:3000
+# ou, com recarga automática: deixe o dev_server rodando e, em outro terminal, `npm run dev` (http://localhost:5173)
 adk web api\_career_agent   # interface de debug do ADK em http://localhost:8000
 ```
 

@@ -30,7 +30,7 @@ def test_error_codes_match_frontend_translations():
 
     root = Path(__file__).resolve().parents[2]
     for lang in ("pt", "en"):
-        errors = json.loads((root / f"data/i18n/{lang}.json").read_text(encoding="utf-8"))["chat"]["errors"]
+        errors = json.loads((root / f"src/data/i18n/{lang}.json").read_text(encoding="utf-8"))["chat"]["errors"]
         visible = {"empty_message", "message_too_long", "rate_limited", "daily_limit", "timeout", "unavailable", "busy"}
         assert visible <= set(errors), f"faltam traduções em {lang}.json"
         assert "unknown" in errors

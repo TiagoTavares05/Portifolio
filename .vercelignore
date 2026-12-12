@@ -1,11 +1,10 @@
-# Arquivos de desenvolvimento que não precisam ir para o site publicado.
-# O site é estático: a Vercel só precisa de index.html, css/, js/, img/, data/ e cv/.
-scripts/
+# O build (npm run build) roda na Vercel: ela precisa de package*.json, tsconfig, vite.config.ts,
+# index.html, src/ e public/. Fica de fora só o que é de desenvolvimento.
 tests/
+scripts/
 certified/
 node_modules/
-package.json
-package-lock.json
+dist/
 .env
 .env.*
 __pycache__/

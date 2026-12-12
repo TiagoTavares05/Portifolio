@@ -1,5 +1,7 @@
 # Dependências (recriadas com `npm install`)
 node_modules/
+dist/
+*.tsbuildinfo
 
 # Variáveis de ambiente e credenciais — nunca versionar
 .env
