@@ -185,7 +185,7 @@ describe("ChatService", () => {
         });
         assert.deepEqual(await service.ask(" Oi "), { ok: true, reply: "r1" });
         await service.ask("De novo");
-        assert.deepEqual(bodies[0], { message: "Oi", history: [] });
+        assert.deepEqual(bodies[0], { message: "Oi", history: [], lang: "pt" });
         assert.deepEqual(bodies[1].history, [
             { role: "user", text: "Oi" },
             { role: "model", text: "r1", sig: "s1" },
@@ -291,5 +291,22 @@ describe("ChatService", () => {
             });
             assert.deepEqual(await service.ask("Oi"), { ok: false, error: expected }, `status ${status}`);
         }
+    });
+    test("envia o idioma do site para o agente responder nele", async () => {
+        const sent = [];
+        let lang = "en";
+        const service = new ChatService({
+            getLanguage: () => lang,
+            fetchImpl: async (_url, init) => {
+                sent.push(JSON.parse(init.body).lang);
+                return { ok: true, status: 200, json: async () => ({ reply: "ok", sig: "s" }) };
+            },
+        });
+        await service.ask("Hi");
+        lang = "pt";
+        await service.ask("Oi");
+        lang = "xx";
+        await service.ask("Oi");
+        assert.deepEqual(sent, ["en", "pt", "pt"]);
     });
 });

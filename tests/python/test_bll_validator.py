@@ -96,3 +96,18 @@ def test_history_total_size_is_capped(validator, signer):
     request = validator.parse(body(message="oi", history=history))
     assert sum(len(t.text) for t in request.history) <= V.MAX_HISTORY_TOTAL_CHARS
     assert request.history[-1].text == long  # mantém as falas mais recentes
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [("en", "en"), ("en-US", "en"), ("EN", "en"), ("pt", "pt"), ("fr", "pt"), (None, "pt"), (123, "pt")],
+)
+def test_site_language_is_parsed_safely(raw, expected):
+    import json
+
+    from _career_agent.bll import ChatRequestValidator, HistorySigner
+    from conftest import SECRET
+
+    body = {"message": "Oi"} if raw is None else {"message": "Oi", "lang": raw}
+    request = ChatRequestValidator(HistorySigner(SECRET)).parse(json.dumps(body).encode())
+    assert request.language.value == expected

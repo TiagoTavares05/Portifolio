@@ -12,6 +12,7 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
 from ..models import ChatRequest, Role
+from .instruction_builder import LANGUAGE_STATE_KEY
 
 
 class AgentRunner(ABC):
@@ -48,7 +49,10 @@ class AdkAgentRunner(AgentRunner):
 
     async def run_async(self, request: ChatRequest) -> str:
         session = await self._sessions.create_session(
-            app_name=self.APP_NAME, user_id=self.USER_ID, session_id=uuid.uuid4().hex
+            app_name=self.APP_NAME,
+            user_id=self.USER_ID,
+            session_id=uuid.uuid4().hex,
+            state={LANGUAGE_STATE_KEY: request.language.value},
         )
         try:
             for turn in request.history:

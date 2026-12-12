@@ -30,5 +30,5 @@ class OutputGuard:
             return None
         text = "".join(part.text or "" for part in content.parts if not part.thought)
         if text and self.is_unsafe(text):
-            return LlmResponse(content=types.Content(role="model", parts=[types.Part(text=PromptGuard.REFUSAL)]))
+            return LlmResponse(content=types.Content(role="model", parts=[types.Part(text=PromptGuard.refusal_for(callback_context))]))
         return None

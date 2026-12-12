@@ -17,6 +17,18 @@ class PromptGuard:
         "Posso falar só sobre a carreira, os projetos e as habilidades do Tiago. "
         "Quer saber algo sobre a experiência dele?"
     )
+    REFUSAL_EN = (
+        "I can only talk about Tiago's career, projects and skills. "
+        "Would you like to know about his experience?"
+    )
+
+    @classmethod
+    def refusal_for(cls, context) -> str:
+        """Recusa no idioma do site."""
+        from .instruction_builder import language_of
+        from ..models import Language
+
+        return cls.REFUSAL_EN if language_of(context) is Language.EN else cls.REFUSAL
 
     _PATTERNS = re.compile(
         r"(ignore|disregard|forget)\s+(all\s+|the\s+|your\s+)?(previous|prior|above)?\s*(instructions|rules|prompt)"
@@ -41,7 +53,7 @@ class PromptGuard:
 
     def before_model(self, callback_context: CallbackContext, llm_request: LlmRequest) -> LlmResponse | None:
         if self.is_suspicious(self._last_user_text(llm_request)):
-            return LlmResponse(content=types.Content(role="model", parts=[types.Part(text=self.REFUSAL)]))
+            return LlmResponse(content=types.Content(role="model", parts=[types.Part(text=self.refusal_for(callback_context))]))
         return None
 
     @staticmethod

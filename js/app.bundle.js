@@ -739,21 +739,25 @@
     #fetch;
     #sleep;
     #timeoutMs;
+    #getLanguage;
     #history = [];
     #busy = false;
     /**
-     * @param {{ endpoint?: string, fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>, timeoutMs?: number }} [options]
+     * @param {{ endpoint?: string, fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>, timeoutMs?: number, getLanguage?: () => string | undefined }} [options]
+     *   getLanguage: idioma atual do site ("pt" | "en"); o agente responde nele.
      */
     constructor({
       endpoint = "/api/chat",
       fetchImpl = globalThis.fetch?.bind(globalThis),
       sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-      timeoutMs = _ChatService.REQUEST_TIMEOUT_MS
+      timeoutMs = _ChatService.REQUEST_TIMEOUT_MS,
+      getLanguage = () => void 0
     } = {}) {
       this.#endpoint = endpoint;
       this.#fetch = fetchImpl;
       this.#sleep = sleep;
       this.#timeoutMs = timeoutMs;
+      this.#getLanguage = getLanguage;
     }
     get isBusy() {
       return this.#busy;
@@ -818,7 +822,7 @@
         const response = await this.#fetch(this.#endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message, history }),
+          body: JSON.stringify({ message, history, lang: this.#language() }),
           signal: controller?.signal
         });
         const data = await response.json().catch(() => ({}));
@@ -828,6 +832,13 @@
         return { kind: error?.name === "AbortError" ? "timeout" : "network" };
       } finally {
         if (timer) clearTimeout(timer);
+      }
+    }
+    #language() {
+      try {
+        return this.#getLanguage() === "en" ? "en" : "pt";
+      } catch {
+        return "pt";
       }
     }
     reset() {
@@ -1599,7 +1610,7 @@
           el.hidden = false;
           this.#doc.querySelectorAll("[data-chat-only]").forEach((node) => node.hidden = false);
           return new ChatWidget(el, {
-            service: new ChatService(),
+            service: new ChatService({ getLanguage: () => this.#i18n.language?.code }),
             i18n: this.#i18n,
             triggers: [...this.#doc.querySelectorAll("[data-chat-open]")]
           });

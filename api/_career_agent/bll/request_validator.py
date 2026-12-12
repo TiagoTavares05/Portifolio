@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from ..models import ChatError, ChatRequest, ErrorCode, Role, Turn
+from ..models import ChatError, ChatRequest, ErrorCode, Language, Role, Turn
 from .history_signer import HistorySigner
 
 
@@ -32,7 +32,11 @@ class ChatRequestValidator:
         history = data.get("history", [])
         if not isinstance(history, list):
             raise ChatError(ErrorCode.INVALID_HISTORY)
-        return ChatRequest(message=message, history=self._trusted_history(history))
+        return ChatRequest(
+            message=message,
+            history=self._trusted_history(history),
+            language=Language.parse(data.get("lang")),
+        )
 
     @staticmethod
     def clean(text: str) -> str:

@@ -29,22 +29,26 @@ export class ChatService {
     #fetch;
     #sleep;
     #timeoutMs;
+    #getLanguage;
     #history = [];
     #busy = false;
 
     /**
-     * @param {{ endpoint?: string, fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>, timeoutMs?: number }} [options]
+     * @param {{ endpoint?: string, fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>, timeoutMs?: number, getLanguage?: () => string | undefined }} [options]
+     *   getLanguage: idioma atual do site ("pt" | "en"); o agente responde nele.
      */
     constructor({
         endpoint = "/api/chat",
         fetchImpl = globalThis.fetch?.bind(globalThis),
         sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
         timeoutMs = ChatService.REQUEST_TIMEOUT_MS,
+        getLanguage = () => undefined,
     } = {}) {
         this.#endpoint = endpoint;
         this.#fetch = fetchImpl;
         this.#sleep = sleep;
         this.#timeoutMs = timeoutMs;
+        this.#getLanguage = getLanguage;
     }
 
     get isBusy() {
@@ -119,7 +123,7 @@ export class ChatService {
             const response = await this.#fetch(this.#endpoint, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message, history }),
+                body: JSON.stringify({ message, history, lang: this.#language() }),
                 signal: controller?.signal,
             });
             const data = await response.json().catch(() => ({}));
@@ -129,6 +133,14 @@ export class ChatService {
             return { kind: error?.name === "AbortError" ? "timeout" : "network" };
         } finally {
             if (timer) clearTimeout(timer);
+        }
+    }
+
+    #language() {
+        try {
+            return this.#getLanguage() === "en" ? "en" : "pt";
+        } catch {
+            return "pt";
         }
     }
 

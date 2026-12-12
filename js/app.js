@@ -104,7 +104,7 @@ class PortfolioApp {
                 el.hidden = false;
                 this.#doc.querySelectorAll("[data-chat-only]").forEach((node) => (node.hidden = false));
                 return new ChatWidget(el, {
-                    service: new ChatService(),
+                    service: new ChatService({ getLanguage: () => this.#i18n.language?.code }),
                     i18n: this.#i18n,
                     triggers: [...this.#doc.querySelectorAll("[data-chat-open]")],
                 });

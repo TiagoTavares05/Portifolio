@@ -43,6 +43,12 @@ Por que essas camadas:
 - Trocar de modelo é configuração: `CHAT_MODEL=claude-haiku-5-5` + `ANTHROPIC_API_KEY` usa a
   integração nativa do ADK com a API da Anthropic (`AnthropicLlm`).
 
+## Foco e idioma
+
+O agente destaca o lado técnico da carreira (programação, IA, Google ADK, projetos no GCP) e as
+certificações Google Cloud. O site envia o idioma atual (`lang`: `pt` ou `en`) e o agente responde
+nele; no modo inglês ele traduz os fatos do perfil (que está em português), e as recusas também saem em inglês.
+
 ## Segurança
 
 | Risco | Proteção |
