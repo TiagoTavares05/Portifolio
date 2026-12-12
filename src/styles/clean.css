@@ -189,25 +189,20 @@ section,
 }
 
 .dusk-art--mask {
-    top: clamp(4.5rem, 7vw, 6rem);
-    left: clamp(0.5rem, 2vw, 2rem);
-    width: clamp(150px, 20vw, 320px);
+    top: clamp(4rem, 7vw, 6rem);
+    left: calc(-1 * clamp(80px, 10vw, 170px));
+    width: clamp(160px, 21vw, 340px);
     height: auto;
-    border-radius: 18px;
-    border: 1px solid rgba(201, 162, 255, 0.35);
-    box-shadow: 0 0 40px rgba(181, 140, 255, 0.35), 0 20px 40px rgba(0, 0, 0, 0.5);
-    transform: rotate(-6deg);
+    filter: drop-shadow(0 0 30px rgba(181, 140, 255, 0.45));
+    transform: rotate(-8deg);
 }
 
 .dusk-art--moon {
-    top: clamp(1rem, 2vw, 2rem);
+    top: clamp(0.5rem, 1.5vw, 1.5rem);
     right: clamp(0.5rem, 2vw, 2rem);
-    width: clamp(160px, 22vw, 340px);
+    width: clamp(170px, 24vw, 380px);
     height: auto;
-    border-radius: 18px;
-    border: 1px solid rgba(201, 162, 255, 0.35);
-    transform: rotate(5deg);
-    box-shadow: 0 0 60px rgba(255, 122, 46, 0.35), 0 0 120px rgba(123, 63, 255, 0.35);
+    filter: drop-shadow(0 0 50px rgba(255, 122, 46, 0.4)) drop-shadow(0 0 90px rgba(123, 63, 255, 0.45));
 }
 
 .dusk-credit {
@@ -1143,12 +1138,13 @@ body.is-sword-awake .master-sword {
 
     .dusk-art--mask {
         top: 4.5rem;
-        width: 120px;
+        left: -60px;
+        width: 140px;
     }
 
     .dusk-art--moon {
-        top: 3.5rem;
-        width: 150px;
+        top: 3rem;
+        width: 160px;
     }
 
     .dusk-credit {
