@@ -13,7 +13,8 @@
         "contact": "Contato",
         "openMenu": "Abrir menu",
         "closeMenu": "Fechar menu",
-        "switchLanguage": "Idioma: português. Mudar para inglês"
+        "switchLanguage": "Idioma: português. Mudar para inglês",
+        "agent": "✦ Agente ADK"
     },
     "hero": {
         "photoAlt": "Foto de Tiago Tavares",
@@ -30,7 +31,8 @@
         "bio": "Arquitetando e orquestrando agentes de Inteligência Artificial em <strong>Python</strong> no <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, servidores <strong>MCP</strong>, <strong>RAG</strong> e <strong>BigQuery</strong>).",
         "ctaProjects": "Explorar Projetos",
         "ctaCvPt": "📄 Currículo (PT-BR)",
-        "ctaCvEn": "🌐 Resume (EN)"
+        "ctaCvEn": "🌐 Resume (EN)",
+        "ctaAgent": "Converse com meu Agente de IA"
     },
     "about": {
         "tag": "// PERFIL & TRAJETÓRIA",
@@ -172,6 +174,32 @@
             "messageRequired": "Escreva uma mensagem.",
             "messageTooLong": "A mensagem deve ter no máximo 1000 caracteres.",
             "unavailable": "Contato indisponível no momento. Tente pelo LinkedIn ou e-mail."
+        }
+    },
+    "chat": {
+        "open": "Conversar com o assistente de IA sobre o Tiago",
+        "close": "Fechar chat",
+        "title": "Assistente do Tiago",
+        "subtitle": "Agente Google ADK • Gemini",
+        "welcome": "Oi! Sou um agente de IA feito com Google ADK. Pergunte sobre a experiência, os projetos ou as certificações do Tiago.",
+        "suggestion1": "Qual é a experiência do Tiago com agentes de IA?",
+        "suggestion2": "Quais certificações Google Cloud ele tem?",
+        "suggestion3": "Que projetos ele já fez?",
+        "inputLabel": "Sua pergunta",
+        "placeholder": "Pergunte sobre a carreira do Tiago...",
+        "send": "Enviar",
+        "typing": "Pensando...",
+        "disclaimer": "Respostas geradas por IA a partir do perfil público do Tiago; podem conter erros. Não envie dados pessoais.",
+        "errors": {
+            "empty_message": "Escreva uma pergunta.",
+            "message_too_long": "Pergunta muito longa (máx. 600 caracteres).",
+            "rate_limited": "Muitas perguntas seguidas. Espere alguns minutos e tente de novo.",
+            "daily_limit": "O assistente atingiu o limite de hoje. Fale com o Tiago pelo formulário de contato.",
+            "network": "Sem conexão com o assistente. Verifique sua internet.",
+            "timeout": "O assistente demorou demais para responder. Tente de novo.",
+            "unavailable": "O assistente está indisponível no momento. Use o formulário de contato.",
+            "unknown": "Algo deu errado. Tente de novo em instantes.",
+            "busy": "Muita gente perguntando agora. Tente de novo em um minuto."
         }
     },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"

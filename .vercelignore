@@ -6,3 +6,13 @@ certified/
 node_modules/
 package.json
 package-lock.json
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+.venv/
+skills/
+docs/
+.github/
+pytest.ini
+requirements-dev.txt
