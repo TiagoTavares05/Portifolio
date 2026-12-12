@@ -12,13 +12,15 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
 from ..models import ChatRequest, Role
+from .instruction_builder import LANGUAGE_STATE_KEY
 
 
 class AgentRunner(ABC):
     """Porta para "perguntar ao agente". Permite trocar o ADK por um dublê nos testes."""
 
     @abstractmethod
-    def run(self, request: ChatRequest) -> str: ...
+    def run(self, request: ChatRequest, timeout_s: float | None = None) -> str:
+        """Responde à pergunta; `timeout_s` limita esta tentativa (None = padrão do runner)."""
 
 
 class AdkAgentRunner(AgentRunner):
@@ -40,13 +42,17 @@ class AdkAgentRunner(AgentRunner):
         self._loop = asyncio.new_event_loop()
         threading.Thread(target=self._loop.run_forever, name="adk-loop", daemon=True).start()
 
-    def run(self, request: ChatRequest) -> str:
-        coro = asyncio.wait_for(self.run_async(request), timeout=self._timeout_s)
-        return asyncio.run_coroutine_threadsafe(coro, self._loop).result(timeout=self._timeout_s + 5)
+    def run(self, request: ChatRequest, timeout_s: float | None = None) -> str:
+        timeout = min(self._timeout_s, timeout_s) if timeout_s else self._timeout_s
+        coro = asyncio.wait_for(self.run_async(request), timeout=timeout)
+        return asyncio.run_coroutine_threadsafe(coro, self._loop).result(timeout=timeout + 5)
 
     async def run_async(self, request: ChatRequest) -> str:
         session = await self._sessions.create_session(
-            app_name=self.APP_NAME, user_id=self.USER_ID, session_id=uuid.uuid4().hex
+            app_name=self.APP_NAME,
+            user_id=self.USER_ID,
+            session_id=uuid.uuid4().hex,
+            state={LANGUAGE_STATE_KEY: request.language.value},
         )
         try:
             for turn in request.history:

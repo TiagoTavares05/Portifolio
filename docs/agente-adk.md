@@ -43,6 +43,12 @@ Por que essas camadas:
 - Trocar de modelo é configuração: `CHAT_MODEL=claude-haiku-5-5` + `ANTHROPIC_API_KEY` usa a
   integração nativa do ADK com a API da Anthropic (`AnthropicLlm`).
 
+## Foco e idioma
+
+O agente destaca o lado técnico da carreira (programação, IA, Google ADK, projetos no GCP) e as
+certificações Google Cloud. O site envia o idioma atual (`lang`: `pt` ou `en`) e o agente responde
+nele; no modo inglês ele traduz os fatos do perfil (que está em português), e as recusas também saem em inglês.
+
 ## Segurança
 
 | Risco | Proteção |
@@ -56,6 +62,8 @@ Por que essas camadas:
 | XSS | O front insere respostas com `textContent` |
 | Dados pessoais | O perfil é público e revisado; o agente não passa telefone/e-mail; IP guardado só como hash; nada de conteúdo em log |
 | Erros | Respostas com códigos genéricos, sem stack trace |
+| Instabilidade do Gemini | 429/5xx e falhas de rede até o provedor: até 3 tentativas com backoff exponencial + jitter, dentro de um orçamento de 25 s (`CHAT_MAX_ATTEMPTS`); em cada tentativa o `FallbackModel` ainda tenta o modelo reserva. Timeout não é repetido |
+| Erros no navegador | Tempo limite de 35 s, uma nova tentativa em falha de rede, histórico rejeitado reinicia a conversa sozinho, e qualquer erro (até HTML de proxy) vira uma mensagem amigável traduzida |
 
 Na camada gratuita do Gemini não há cobrança: se o limite gratuito acabar, o chat responde com erro
 até o dia seguinte. Atenção: na camada gratuita o Google pode usar as conversas para melhorar os
