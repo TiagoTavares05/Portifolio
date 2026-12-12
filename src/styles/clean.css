@@ -1046,3 +1046,33 @@ section {
         transform: none;
     }
 }
+
+/* Navbar entre tablet deitado e notebook pequeno: menu mais compacto para caber tudo. */
+@media (min-width: 961px) and (max-width: 1180px) {
+    .navegacao {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .nav-container {
+        gap: 0.8rem;
+    }
+
+    .menu {
+        gap: 0.9rem;
+    }
+
+    .menu-link {
+        font-size: 0.72rem;
+        letter-spacing: 0.01em;
+    }
+
+    .nav-agent-link {
+        padding: 0.3rem 0.65rem;
+        font-size: 0.76rem;
+    }
+
+    .nav-actions {
+        gap: 0.4rem;
+    }
+}
