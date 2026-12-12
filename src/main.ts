@@ -35,7 +35,6 @@ import { ScrollProgress } from "./ui/components/ScrollProgress";
 import { AmbientLight } from "./ui/components/AmbientLight";
 import { CertificateViewer } from "./ui/components/CertificateViewer";
 import { LanguageSwitcher } from "./ui/components/LanguageSwitcher";
-import { SoundToggle } from "./ui/components/SoundToggle";
 import { Typewriter } from "./ui/components/Typewriter";
 import { GameboyConsole } from "./ui/components/GameboyConsole";
 import { ContactForm } from "./ui/components/ContactForm";
@@ -83,7 +82,7 @@ class PortfolioApp {
             navigatorLanguages: navigator.languages ?? [navigator.language],
         });
         this.#translator = new DomTranslator(doc, this.#i18n);
-        this.#sound = new SoundEngine(preferences);
+        this.#sound = new SoundEngine();
     }
 
     async start(): Promise<void> {
@@ -114,7 +113,6 @@ class PortfolioApp {
 
         // 3) Componentes que dependem de textos/configuração.
         this.#mount(doc.querySelector(".lang-switch"), (el) => new LanguageSwitcher(el, { i18n: this.#i18n }));
-        this.#mount(doc.querySelector(".sound-toggle"), (el) => new SoundToggle(el, { sound: this.#sound, i18n: this.#i18n }));
         this.#mount(doc.getElementById("typewriter"), (el) =>
             new Typewriter(el, { i18n: this.#i18n, intervalMs: config?.typewriter?.intervalMs })
         );

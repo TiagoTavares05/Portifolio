@@ -2,28 +2,14 @@
  * UI — Sons sintetizados na hora com Web Audio (nenhum arquivo de áudio, nada de terceiros).
  *  - pluck(): corda de guitarra (algoritmo Karplus–Strong), com distorção opcional.
  *  - ocarina(): nota soprada (senoide + vibrato).
- * O som começa desligado; o visitante liga no botão 🔊 e a escolha fica salva.
- * O AudioContext só é criado depois de um gesto do usuário, como exigem os navegadores.
+ * Só toca em resposta a um clique/tecla do visitante (ocarina e "bis"): nada de som automático.
+ * O AudioContext só é criado depois desse gesto, como exigem os navegadores.
  */
-export interface SoundPreferences {
-    getSoundEnabled(): boolean;
-    saveSoundEnabled(enabled: boolean): boolean;
-}
-
-type Listener = (enabled: boolean) => void;
-
 export class SoundEngine {
-    readonly #preferences: SoundPreferences;
-    readonly #listeners = new Set<Listener>();
-    #enabled: boolean;
+    #enabled = true;
     #context: AudioContext | null = null;
     #master: GainNode | null = null;
     #drive: WaveShaperNode | null = null;
-
-    constructor(preferences: SoundPreferences) {
-        this.#preferences = preferences;
-        this.#enabled = preferences.getSoundEnabled();
-    }
 
     get enabled(): boolean {
         return this.#enabled;
@@ -35,14 +21,6 @@ export class SoundEngine {
 
     setEnabled(enabled: boolean): void {
         this.#enabled = enabled && this.supported;
-        this.#preferences.saveSoundEnabled(this.#enabled);
-        if (this.#enabled) void this.#ensureContext()?.resume();
-        this.#listeners.forEach((listener) => listener(this.#enabled));
-    }
-
-    onChange(listener: Listener): () => void {
-        this.#listeners.add(listener);
-        return () => this.#listeners.delete(listener);
     }
 
     /** Corda dedilhada. `distorted` liga o "pedal" de distorção. */

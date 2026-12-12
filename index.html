@@ -88,7 +88,6 @@
                 <li class="menu-item-agent" data-chat-only hidden><a href="#agente" class="nav-agent-link" data-chat-open data-i18n="nav.agent">✦ Agente ADK</a></li>
             </ul>
             <div class="nav-actions">
-                <button type="button" class="sound-toggle" hidden aria-pressed="false" aria-label="Ligar sons da ocarina">🔇</button>
                 <button type="button" class="lang-switch" hidden aria-label="Idioma: português. Mudar para inglês">
                     <span data-lang="pt" class="is-active">PT</span>
                     <span data-lang="en">EN</span>
@@ -106,15 +105,6 @@
         <!-- HERO / INÍCIO -->
         <header id="inicio" class="cabecalho">
             <div class="hero-content">
-                <div class="hero-badges">
-                    <a href="#certificacoes" class="status-pill red-pill">
-                        <span class="pulse-dot"></span>
-                        Google Cloud Certified: Professional Cloud Architect
-                    </a>
-                    <a href="#certificacoes" class="status-pill crimson-pill">
-                        ✦ Generative AI Leader &amp; 2x Gemini Enterprise Specialist
-                    </a>
-                </div>
 
                 <div class="perfil-wrapper">
                     <div class="orbit-ring"></div>
@@ -133,12 +123,6 @@
                 <p class="hero-bio" data-i18n-html="hero.bio">
                     Arquitetando e orquestrando agentes de Inteligência Artificial em <strong>Python</strong> no <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, servidores <strong>MCP</strong>, <strong>RAG</strong> e <strong>BigQuery</strong>).
                 </p>
-
-                <button type="button" class="btn-agent" data-chat-open data-chat-only hidden>
-                    <span class="btn-agent-dot" aria-hidden="true"></span>
-                    <span data-i18n="hero.ctaAgent">Converse com meu Agente de IA</span>
-                    <span class="btn-agent-tag">Google ADK</span>
-                </button>
 
                 <div class="hero-actions">
                     <a href="#projetos" class="btn-primary" data-i18n="hero.ctaProjects">Explorar Projetos</a>
@@ -191,26 +175,6 @@
                     </div>
                 </div>
             </div>
-        <article class="backstage-pass" aria-labelledby="passTitle">
-                <div class="pass-lanyard" aria-hidden="true"></div>
-                <header class="pass-header">
-                    <h3 id="passTitle" class="pass-title" data-i18n="pass.title">BACKSTAGE PASS</h3>
-                    <span class="pass-access" data-i18n="pass.access">ACESSO TOTAL</span>
-                </header>
-                <div class="pass-body">
-                    <img src="/img/tiago.jpeg" width="96" height="96" loading="lazy" alt="" class="pass-photo">
-                    <div class="pass-info">
-                        <p class="pass-name" data-i18n="pass.name">Tiago Tavares</p>
-                        <p class="pass-role" data-i18n="pass.role">AI Engineer · Fã de rock & metal</p>
-                        <p class="pass-loves" data-i18n="pass.loves">Rock &amp; Metal · São Paulo FC · Pokémon · Zelda</p>
-                    </div>
-                </div>
-                <dl class="pass-meta">
-                    <div><dt data-i18n="pass.seat">SETOR</dt><dd data-i18n="pass.seatValue">ARQUIBANCADA TRICOLOR</dd></div>
-                    <div><dt data-i18n="pass.gate">PORTÃO</dt><dd data-i18n="pass.gateValue">MORUMBIS</dd></div>
-                </dl>
-                <div class="pass-barcode" aria-hidden="true"></div>
-            </article>
         </section>
 
         <!-- CERTIFICAÇÕES GOOGLE CLOUD -->
@@ -466,7 +430,7 @@
         </section>
 
         <!-- HABILIDADES TÉCNICAS / STACK -->
-        <section id="habilidade" class="habilidade">
+        <section id="habilidade" class="habilidade theme-lab">
             <div class="section-header">
                 <span class="section-tag" data-i18n="skills.tag">04 — ECOSSISTEMA TÉCNICO</span>
                 <h2 class="secao-titulo" data-i18n="skills.title">Stack &amp; Habilidades</h2>
@@ -535,6 +499,7 @@
 
         <!-- PROJETOS (100% PERSONALIZADOS POR UNIVERSO) -->
         <section id="projetos" class="projetos theme-hyrule">
+            <img src="/img/master-sword.svg" width="320" height="520" alt="" class="master-sword" aria-hidden="true">
             <div class="section-header">
                 <span class="section-tag" data-i18n="projects.tag">05 — LABORATÓRIO CRIATIVO</span>
                 <h2 class="secao-titulo" data-i18n="projects.title">Meus Projetos</h2>
@@ -737,6 +702,26 @@
                     </button>
                 </form>
             </div>
+            <article class="backstage-pass" aria-labelledby="passTitle">
+                <div class="pass-lanyard" aria-hidden="true"></div>
+                <header class="pass-header">
+                    <h3 id="passTitle" class="pass-title" data-i18n="pass.title">BACKSTAGE PASS</h3>
+                    <span class="pass-access" data-i18n="pass.access">ACESSO TOTAL</span>
+                </header>
+                <div class="pass-body">
+                    <img src="/img/tiago.jpeg" width="160" height="160" loading="lazy" alt="Foto de Tiago Tavares" data-i18n-attr="alt:hero.photoAlt" class="pass-photo">
+                    <div class="pass-info">
+                        <p class="pass-name" data-i18n="pass.name">Tiago Tavares</p>
+                        <p class="pass-role" data-i18n="pass.role">AI Engineer · Fã de rock & metal</p>
+                        <p class="pass-loves" data-i18n="pass.loves">Rock &amp; Metal · São Paulo FC · Pokémon · Zelda</p>
+                    </div>
+                </div>
+                <dl class="pass-meta">
+                    <div><dt data-i18n="pass.seat">SETOR</dt><dd data-i18n="pass.seatValue">ARQUIBANCADA TRICOLOR</dd></div>
+                    <div><dt data-i18n="pass.gate">PORTÃO</dt><dd data-i18n="pass.gateValue">MORUMBIS</dd></div>
+                </dl>
+                <div class="pass-barcode" aria-hidden="true"></div>
+            </article>
         </section>
     </main>
 

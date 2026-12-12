@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { SONGS, SongRecognizer, noteFromKey, isOcarinaNote, NOTE_FREQUENCIES, OCARINA_NOTES } from "../src/bll/OcarinaSongbook";
 import { MoonClock, CYCLE_HOURS } from "../src/bll/MoonClock";
 import { STANDARD_TUNING, frettedFrequency, powerChord } from "../src/bll/GuitarTuning";
-import { PreferencesRepository } from "../src/dal/PreferencesRepository";
 
 describe("OcarinaSongbook", () => {
     test("reconhece a canção pelo fim da sequência, mesmo com notas erradas antes", () => {
@@ -89,27 +88,6 @@ describe("GuitarTuning", () => {
         assert.equal(root, 100);
         assert.ok(Math.abs(fifth - 149.83) < 0.01);
         assert.equal(octave, 200);
-    });
-});
-
-describe("PreferencesRepository (som)", () => {
-    test("som começa desligado e a escolha é salva", () => {
-        const store = new Map<string, string>();
-        const repo = new PreferencesRepository(() => ({
-            getItem: (k: string) => store.get(k) ?? null,
-            setItem: (k: string, v: string) => void store.set(k, v),
-        }));
-        assert.equal(repo.getSoundEnabled(), false);
-        assert.equal(repo.saveSoundEnabled(true), true);
-        assert.equal(repo.getSoundEnabled(), true);
-    });
-
-    test("storage bloqueado não quebra o site", () => {
-        const repo = new PreferencesRepository(() => {
-            throw new Error("SecurityError");
-        });
-        assert.equal(repo.getSoundEnabled(), false);
-        assert.equal(repo.saveSoundEnabled(true), false);
     });
 });
 

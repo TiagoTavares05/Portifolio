@@ -208,10 +208,6 @@
         }
     },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader",
-    "sound": {
-        "turnOn": "Ligar sons da ocarina",
-        "turnOff": "Desligar sons"
-    },
     "pass": {
         "title": "BACKSTAGE PASS",
         "access": "ACESSO TOTAL",
