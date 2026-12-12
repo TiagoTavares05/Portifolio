@@ -5,7 +5,7 @@
  */
 export class ChatService {
     static MAX_MESSAGE_LENGTH = 600;
-    static MAX_HISTORY = 12;
+    static MAX_HISTORY = 8;
     static Errors = Object.freeze({
         EMPTY: "empty_message",
         TOO_LONG: "message_too_long",

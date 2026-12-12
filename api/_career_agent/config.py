@@ -18,14 +18,18 @@ def _int(env: dict, name: str, default: int) -> int:
 
 @dataclass(frozen=True)
 class Settings:
-    model: str = "gemini-3.8-flash"
-    temperature: float = 0.3
+    # Claude Haiku 5.5: o modelo mais rápido e barato da Anthropic. Gemini continua suportado
+    # (basta CHAT_MODEL=gemini-...), útil para comparar.
+    model: str = "claude-haiku-5-5"
+    effort: str = "low"  # Claude: pouco raciocínio, respostas curtas e rápidas
+    temperature: float = 0.3  # só Gemini (o Haiku 5.5 rejeita sampling fora do padrão)
     max_output_tokens: int = 1024
     timeout_s: float = 25.0
     history_secret: str = ""
     allowed_origins: frozenset[str] = field(default_factory=frozenset)
-    rate_limit_per_ip: int = 15
+    rate_limit_per_ip: int = 10
     rate_limit_window_s: int = 600
+    per_ip_daily_limit: int = 40
     daily_limit: int = 300
     redis_url: str | None = None
     redis_token: str | None = None
@@ -38,15 +42,28 @@ class Settings:
         origins = frozenset(
             o.strip().rstrip("/").lower() for o in env.get("ALLOWED_ORIGINS", "").split(",") if o.strip()
         )
-        vertex = env.get("GOOGLE_GENAI_USE_VERTEXAI", "").lower() in ("1", "true", "yes")
+        model = env.get("CHAT_MODEL") or env.get("GEMINI_MODEL") or cls.model
         return cls(
-            model=env.get("GEMINI_MODEL") or cls.model,
+            model=model,
+            effort=env.get("CHAT_EFFORT") or cls.effort,
             history_secret=env.get("CHAT_HISTORY_SECRET", ""),
             allowed_origins=origins,
             rate_limit_per_ip=_int(env, "CHAT_RATE_LIMIT_PER_IP", cls.rate_limit_per_ip),
             rate_limit_window_s=_int(env, "CHAT_RATE_LIMIT_WINDOW_S", cls.rate_limit_window_s),
+            per_ip_daily_limit=_int(env, "CHAT_PER_IP_DAILY_LIMIT", cls.per_ip_daily_limit),
             daily_limit=_int(env, "CHAT_DAILY_LIMIT", cls.daily_limit),
             redis_url=env.get("UPSTASH_REDIS_REST_URL") or env.get("KV_REST_API_URL"),
             redis_token=env.get("UPSTASH_REDIS_REST_TOKEN") or env.get("KV_REST_API_TOKEN"),
-            has_credentials=bool(env.get("GOOGLE_API_KEY")) or vertex,
+            has_credentials=cls.credentials_present(model, env),
         )
+
+    @property
+    def is_claude(self) -> bool:
+        return self.model.startswith("claude-")
+
+    @staticmethod
+    def credentials_present(model: str, env: dict) -> bool:
+        if model.startswith("claude-"):
+            return bool(env.get("ANTHROPIC_API_KEY") or env.get("ANTHROPIC_AUTH_TOKEN"))
+        vertex = env.get("GOOGLE_GENAI_USE_VERTEXAI", "").lower() in ("1", "true", "yes")
+        return bool(env.get("GOOGLE_API_KEY")) or vertex

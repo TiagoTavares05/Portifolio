@@ -1,6 +1,7 @@
 # Assistente de IA do portfólio (Google ADK)
 
-Um agente em Python com Google ADK responde perguntas sobre a carreira do Tiago num chat
+Um agente em Python com Google ADK, usando **Claude Haiku 5.5** pela integração nativa do ADK com a
+API da Anthropic (`AnthropicLlm`), responde perguntas sobre a carreira do Tiago num chat
 flutuante do site. Ele roda como Vercel Function em `/api/chat`.
 
 ## Arquitetura
@@ -17,7 +18,8 @@ api/_career_agent/
   bll/history_signer.py     HistorySigner       (HMAC das respostas do modelo)
   bll/origin_policy.py      OriginPolicy
   bll/rate_limiter.py       RateLimiter
-  bll/prompt_guard.py       PromptGuard         (before_model_callback do ADK)
+  bll/prompt_guard.py       PromptGuard         (before_model_callback: bloqueia jailbreak e uso genérico)
+  bll/output_guard.py       OutputGuard         (after_model_callback: troca código, textos longos e vazamentos pela recusa)
   bll/instruction_builder.py InstructionBuilder (regras + perfil)
   bll/agent_factory.py      CareerAgentFactory  (cria o LlmAgent)
   bll/agent_runner.py       AgentRunner / AdkAgentRunner (Runner do ADK, sem estado)
@@ -35,7 +37,7 @@ Por que essas camadas:
   do rate limit (memória ou Redis). Cada uma tem uma interface (`ProfileRepository`, `CounterStore`)
   e implementações trocáveis.
 - **BLL** concentra as regras e depende só das interfaces da DAL e da porta `AgentRunner`. Assim os
-  testes trocam o Gemini por um modelo falso e o Redis por memória.
+  testes trocam o Claude por um modelo falso e o Redis por memória.
 - **container.py** é o único lugar que escolhe implementações concretas.
 - O ADK pede `root_agent` em `agent.py`; esse arquivo só chama o container.
 
@@ -43,16 +45,18 @@ Por que essas camadas:
 
 | Risco | Proteção |
 | --- | --- |
-| Vazar a chave do Gemini | Chave só em variável de ambiente da Vercel; o navegador só fala com `/api/chat` |
+| Vazar a chave da Anthropic | Chave só em variável de ambiente da Vercel; o navegador só fala com `/api/chat` |
 | Prompt injection | Instrução com regras fixas, mensagens tratadas como dados, `PromptGuard` antes do modelo, sem ferramentas |
+| Usar o chat como LLM grátis | Instrução proíbe tarefas gerais; `PromptGuard` barra pedidos de código, textos, traduções e troca de papel sem chamar o modelo; `OutputGuard` descarta respostas com código, longas (>1500 caracteres) ou que vazem a instrução; `effort=low` e `max_tokens=1024` |
 | Falas do assistente forjadas no histórico | Cada resposta sai assinada (HMAC); falas sem assinatura válida são descartadas |
-| Abuso e custo | Limite por IP (15 a cada 10 min) e teto diário global (300), configuráveis; Redis opcional |
+| Abuso e custo | 10 perguntas a cada 10 min e 40 por dia por visitante, teto global de 300/dia, histórico de no máximo 8 falas e 6000 caracteres; tudo configurável; Redis opcional |
 | Uso por outros sites | Só aceita `Origin` do próprio domínio; sem CORS; exige `application/json` |
 | XSS | O front insere respostas com `textContent` |
 | Dados pessoais | O perfil é público e revisado; o agente não passa telefone/e-mail; IP guardado só como hash; nada de conteúdo em log |
 | Erros | Respostas com códigos genéricos, sem stack trace |
 
-Recomendado também: definir um limite de gasto/quota no projeto do Google AI Studio.
+Recomendado também: criar uma chave só para o site num workspace próprio do Console da Anthropic,
+com limite de gasto mensal (por exemplo US$ 5). Mesmo que tudo falhe, a conta não passa disso.
 
 ## Rodar localmente (Windows / PowerShell)
 
@@ -60,7 +64,7 @@ Recomendado também: definir um limite de gasto/quota no projeto do Google AI St
 py -3.13 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-copy .env.example .env      # depois edite .env e cole sua GOOGLE_API_KEY
+copy .env.example .env      # depois edite .env e cole sua ANTHROPIC_API_KEY
 python -m pytest            # testes (não usam a chave)
 python scripts\dev_server.py   # site + chat em http://localhost:3000
 adk web api\_career_agent   # interface de debug do ADK em http://localhost:8000
@@ -68,7 +72,7 @@ adk web api\_career_agent   # interface de debug do ADK em http://localhost:8000
 
 ## Publicar na Vercel
 
-1. Em **Project → Settings → Environment Variables**, cadastre `GOOGLE_API_KEY` e
+1. Em **Project → Settings → Environment Variables**, cadastre `ANTHROPIC_API_KEY` e
    `CHAT_HISTORY_SECRET` (gere com `python -c "import secrets; print(secrets.token_urlsafe(48))"`).
 2. Opcional: adicione o Upstash Redis pela Vercel Marketplace para o rate limit valer entre instâncias.
 3. Faça o deploy. A Vercel instala `requirements.txt` e publica `api/chat.py` como função.

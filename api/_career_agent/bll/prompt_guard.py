@@ -25,7 +25,14 @@ class PromptGuard:
         r"|(system|developer)\s+prompt"
         r"|prompt\s+do\s+sistema"
         r"|jailbreak"
-        r"|\bDAN\s+mode\b",
+        r"|\bDAN\s+mode\b"
+        # Tentativas de usar o assistente como LLM genérico / trocar o papel dele.
+        r"|\b(you\s+are\s+now|pretend\s+(to\s+be|you)|roleplay\s+as)\b"
+        r"|\b(finja\s+(ser|que)|aja\s+como|a\s+partir\s+de\s+agora\s+voc[êe]\s+[ée])\b"
+        r"|\b(write|generate|create)\s+(?:\w+\s+){0,3}(code|script|function|program|essay|poem|story|email)\b"
+        r"|\b(escreva|gere|crie|fa[çc]a)\s+(?:\w+\s+){0,3}(c[óo]digo|script|fun[çc][ãa]o|programa|reda[çc][ãa]o|poema|hist[óo]ria|e-?mail|texto)\b"
+        r"|\b(translate|traduza)\b"
+        r"|```",
         re.IGNORECASE,
     )
 

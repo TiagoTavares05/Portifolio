@@ -178,7 +178,7 @@
         "open": "Conversar com o assistente de IA sobre o Tiago",
         "close": "Fechar chat",
         "title": "Assistente do Tiago",
-        "subtitle": "Agente Google ADK • Gemini",
+        "subtitle": "Agente Google ADK • Claude",
         "welcome": "Oi! Sou um agente de IA feito com Google ADK. Pergunte sobre a experiência, os projetos ou as certificações do Tiago.",
         "suggestion1": "Qual é a experiência do Tiago com agentes de IA?",
         "suggestion2": "Quais certificações Google Cloud ele tem?",

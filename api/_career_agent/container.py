@@ -37,6 +37,7 @@ def build_chat_service(settings: Settings, agent: LlmAgent | None = None) -> Cha
         per_ip=settings.rate_limit_per_ip,
         window_s=settings.rate_limit_window_s,
         daily=settings.daily_limit,
+        per_ip_daily=settings.per_ip_daily_limit,
         store=store,
         anonymize=signer.anonymize,
     )

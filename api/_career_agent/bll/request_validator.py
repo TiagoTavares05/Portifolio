@@ -11,8 +11,9 @@ class ChatRequestValidator:
 
     MAX_BODY_BYTES = 16 * 1024
     MAX_MESSAGE_CHARS = 600
-    MAX_HISTORY_ITEMS = 12
-    MAX_HISTORY_TEXT_CHARS = 4000
+    MAX_HISTORY_ITEMS = 8  # 4 trocas: o bastante para contexto, pouco para abuso
+    MAX_HISTORY_TEXT_CHARS = 1500
+    MAX_HISTORY_TOTAL_CHARS = 6000
 
     def __init__(self, signer: HistorySigner):
         self._signer = signer
@@ -50,11 +51,17 @@ class ChatRequestValidator:
 
     def _trusted_history(self, items: list) -> tuple[Turn, ...]:
         turns: list[Turn] = []
-        for item in items[-self.MAX_HISTORY_ITEMS :]:
+        total = 0
+        # Do mais recente para o mais antigo, parando no teto total de caracteres.
+        for item in reversed(items[-self.MAX_HISTORY_ITEMS :]):
             turn = self._to_turn(item)
-            if turn is not None:
-                turns.append(turn)
-        return tuple(turns)
+            if turn is None:
+                continue
+            total += len(turn.text)
+            if total > self.MAX_HISTORY_TOTAL_CHARS:
+                break
+            turns.append(turn)
+        return tuple(reversed(turns))
 
     def _to_turn(self, item: object) -> Turn | None:
         if not isinstance(item, dict) or not isinstance(item.get("text"), str):

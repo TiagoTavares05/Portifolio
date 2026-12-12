@@ -30,9 +30,35 @@ from chat import ChatHandler  # noqa: E402
 class DevHandler(ChatHandler, SimpleHTTPRequestHandler):
     """GET serve os arquivos do site; POST /api/chat vai para o mesmo handler da Vercel."""
 
-    do_GET = SimpleHTTPRequestHandler.do_GET
-    do_HEAD = SimpleHTTPRequestHandler.do_HEAD
+    # Só o que a Vercel publica de verdade. Nada de .env, .git, .venv, api/ ou scripts/.
+    PUBLIC_DIRS = ("css", "js", "img", "data", "cv")
+    PUBLIC_FILES = ("", "index.html")
+
     log_message = SimpleHTTPRequestHandler.log_message
+
+    @classmethod
+    def is_public(cls, url_path: str) -> bool:
+        from urllib.parse import unquote, urlsplit
+
+        path = unquote(urlsplit(url_path).path).lstrip("/")
+        parts = [part for part in path.replace("\\", "/").split("/") if part]
+        if any(part.startswith(".") for part in parts):
+            return False
+        if path in cls.PUBLIC_FILES:
+            return True
+        return len(parts) >= 2 and parts[0] in cls.PUBLIC_DIRS
+
+    def do_GET(self):
+        if not self.is_public(self.path):
+            self.send_error(404)
+            return
+        SimpleHTTPRequestHandler.do_GET(self)
+
+    def do_HEAD(self):
+        if not self.is_public(self.path):
+            self.send_error(404)
+            return
+        SimpleHTTPRequestHandler.do_HEAD(self)
 
     def do_POST(self):
         if self.path.split("?")[0].rstrip("/") == "/api/chat":
@@ -43,8 +69,11 @@ class DevHandler(ChatHandler, SimpleHTTPRequestHandler):
 
 def main() -> None:
     port = int(os.environ.get("PORT", "3000"))
-    if not os.environ.get("GOOGLE_API_KEY"):
-        print("Aviso: GOOGLE_API_KEY não definida no .env; o chat vai responder 'unavailable'.")
+    sys.path.insert(0, str(ROOT / "api"))
+    from _career_agent.config import Settings
+
+    if not Settings.from_env().has_credentials:
+        print("Aviso: chave do modelo não definida no .env (ANTHROPIC_API_KEY); o chat vai responder 'unavailable'.")
     server = ThreadingHTTPServer(("127.0.0.1", port), partial(DevHandler, directory=str(ROOT)))
     print(f"Site + agente em http://localhost:{port}  (Ctrl+C para parar)")
     try:

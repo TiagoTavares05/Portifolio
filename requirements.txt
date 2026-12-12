@@ -2,3 +2,4 @@
 # Não liste fastapi/flask aqui: a Vercel trataria o projeto todo como app Python
 # e deixaria de servir o site estático.
 google-adk==2.16.1
+anthropic==2.20.0  # Claude via integração nativa do ADK (AnthropicLlm)

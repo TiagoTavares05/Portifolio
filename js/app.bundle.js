@@ -191,7 +191,7 @@
       open: "Conversar com o assistente de IA sobre o Tiago",
       close: "Fechar chat",
       title: "Assistente do Tiago",
-      subtitle: "Agente Google ADK \u2022 Gemini",
+      subtitle: "Agente Google ADK \u2022 Claude",
       welcome: "Oi! Sou um agente de IA feito com Google ADK. Pergunte sobre a experi\xEAncia, os projetos ou as certifica\xE7\xF5es do Tiago.",
       suggestion1: "Qual \xE9 a experi\xEAncia do Tiago com agentes de IA?",
       suggestion2: "Quais certifica\xE7\xF5es Google Cloud ele tem?",
@@ -396,7 +396,7 @@
       open: "Chat with the AI assistant about Tiago",
       close: "Close chat",
       title: "Tiago's Assistant",
-      subtitle: "Google ADK agent \u2022 Gemini",
+      subtitle: "Google ADK agent \u2022 Claude",
       welcome: "Hi! I'm an AI agent built with Google ADK. Ask me about Tiago's experience, projects or certifications.",
       suggestion1: "What is Tiago's experience with AI agents?",
       suggestion2: "Which Google Cloud certifications does he hold?",
@@ -711,7 +711,7 @@
   // js/bll/ChatService.js
   var ChatService = class _ChatService {
     static MAX_MESSAGE_LENGTH = 600;
-    static MAX_HISTORY = 12;
+    static MAX_HISTORY = 8;
     static Errors = Object.freeze({
       EMPTY: "empty_message",
       TOO_LONG: "message_too_long",
