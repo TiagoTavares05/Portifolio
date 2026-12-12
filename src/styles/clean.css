@@ -198,16 +198,6 @@ section,
     height: auto;
 }
 
-.show-stage figcaption {
-    padding: 0.7rem 1rem;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--red);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
 
 .encore .backstage-pass {
     margin: 3rem auto 0;
