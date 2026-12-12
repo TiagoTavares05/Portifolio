@@ -65,7 +65,8 @@
         "professionalLevel": "★ PROFESSIONAL LEVEL",
         "pcaValidity": "Valid: Dec 2026 – Dec 2028",
         "pcaDesc": "Professional-level Google Cloud certification demonstrating the ability to design, develop and manage secure, scalable, resilient and highly available cloud architectures on GCP, aligned with business goals.",
-        "pcaAlt": "Google Cloud Professional Cloud Architect certificate - Tiago Tavares"
+        "pcaAlt": "Google Cloud Professional Cloud Architect certificate - Tiago Tavares",
+        "artCredit": "Art:"
     },
     "exp": {
         "tag": "03 — JOURNEY & IMPACT",

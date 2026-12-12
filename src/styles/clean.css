@@ -172,14 +172,56 @@ section,
 .theme-dusk::before {
     background:
         linear-gradient(180deg, var(--ink) 0%, transparent 8%, transparent 92%, var(--ink) 100%),
-        url("/img/dusk-mask.svg") left -2vw top 90px / clamp(170px, 22vw, 360px) auto no-repeat,
-        url("/img/dusk-moon.svg") right -6vw top -20px / clamp(230px, 34vw, 560px) auto no-repeat,
         url("/img/bg-dusk.svg") center bottom / cover no-repeat,
         #1a0a2a;
 }
 
 .theme-dusk .section-tag {
     color: #c9a2ff;
+}
+
+/* Arte enviada pelo Tiago (com permissão dos autores; créditos no rodapé da seção). */
+.dusk-art {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.dusk-art--mask {
+    top: clamp(4.5rem, 7vw, 6rem);
+    left: clamp(0.5rem, 2vw, 2rem);
+    width: clamp(150px, 20vw, 320px);
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid rgba(201, 162, 255, 0.35);
+    box-shadow: 0 0 40px rgba(181, 140, 255, 0.35), 0 20px 40px rgba(0, 0, 0, 0.5);
+    transform: rotate(-6deg);
+}
+
+.dusk-art--moon {
+    top: clamp(1rem, 2vw, 2rem);
+    right: clamp(0.5rem, 2vw, 2rem);
+    width: clamp(160px, 22vw, 340px);
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid rgba(201, 162, 255, 0.35);
+    transform: rotate(5deg);
+    box-shadow: 0 0 60px rgba(255, 122, 46, 0.35), 0 0 120px rgba(123, 63, 255, 0.35);
+}
+
+.dusk-credit {
+    position: absolute;
+    right: clamp(1rem, 3vw, 2.5rem);
+    bottom: 0.8rem;
+    margin: 0;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 4px #000;
+}
+
+.dusk-credit a {
+    color: #ffcf7a;
 }
 
 /* Contagem decorativa do "Dia Final" (os 3 dias antes da lua cair). */
@@ -1091,14 +1133,27 @@ body.is-sword-awake .master-sword {
     .theme-dusk::before {
         background:
             linear-gradient(180deg, var(--ink) 0%, transparent 6%, transparent 94%, var(--ink) 100%),
-            url("/img/dusk-mask.svg") left -24px top 12px / 96px auto no-repeat,
-            url("/img/dusk-moon.svg") right -30px top -6px / 140px auto no-repeat,
             url("/img/bg-dusk.svg") center bottom / cover no-repeat,
             #1a0a2a;
     }
 
     .theme-dusk {
-        padding-top: 7rem;
+        padding-top: 13rem;
+    }
+
+    .dusk-art--mask {
+        top: 4.5rem;
+        width: 120px;
+    }
+
+    .dusk-art--moon {
+        top: 3.5rem;
+        width: 150px;
+    }
+
+    .dusk-credit {
+        left: 1rem;
+        text-align: center;
     }
 
     .theme-show::before {
