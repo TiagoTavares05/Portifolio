@@ -1,8 +1,10 @@
 """Servidor local para testar o site + o agente antes do deploy.
 
-    python scripts/dev_server.py            → http://localhost:3000
+    npm run build && python scripts/dev_server.py   → http://localhost:3000 (site já compilado + chat)
+    npm run dev  (em outro terminal)                → http://localhost:5173 com recarga automática;
+                                                      o Vite encaminha /api para esta porta 3000.
 
-Serve os arquivos estáticos e encaminha POST /api/chat para o mesmo handler usado na Vercel.
+Serve o site compilado (dist/) e encaminha POST /api/chat para o mesmo handler usado na Vercel.
 Lê as variáveis do arquivo .env na raiz (copie de .env.example).
 """
 
@@ -30,9 +32,9 @@ from chat import ChatHandler  # noqa: E402
 class DevHandler(ChatHandler, SimpleHTTPRequestHandler):
     """GET serve os arquivos do site; POST /api/chat vai para o mesmo handler da Vercel."""
 
-    # Só o que a Vercel publica de verdade. Nada de .env, .git, .venv, api/ ou scripts/.
-    PUBLIC_DIRS = ("css", "js", "img", "data", "cv")
-    PUBLIC_FILES = ("", "index.html")
+    # Só o que a Vercel publica de verdade (o conteúdo de dist/). Nada de .env, .git, .venv, api/ ou scripts/.
+    PUBLIC_DIRS = ("assets", "img", "cv")
+    PUBLIC_FILES = ("", "index.html", "robots.txt", "sitemap.xml")
 
     log_message = SimpleHTTPRequestHandler.log_message
 
@@ -74,7 +76,10 @@ def main() -> None:
 
     if not Settings.from_env().has_credentials:
         print("Aviso: chave do modelo não definida no .env (GOOGLE_API_KEY); o chat vai responder 'unavailable'.")
-    server = ThreadingHTTPServer(("127.0.0.1", port), partial(DevHandler, directory=str(ROOT)))
+    dist = ROOT / "dist"
+    if not (dist / "index.html").exists():
+        print("Aviso: dist/ não existe. Rode `npm run build` antes (ou use `npm run dev` para o front).")
+    server = ThreadingHTTPServer(("127.0.0.1", port), partial(DevHandler, directory=str(dist)))
     print(f"Site + agente em http://localhost:{port}  (Ctrl+C para parar)")
     try:
         server.serve_forever()

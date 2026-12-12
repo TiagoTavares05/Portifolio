@@ -1,0 +1,1280 @@
+/* ==========================================================================
+   TEMA CLEAN — camada sobre styles.css
+   Base escura e limpa (vermelho como destaque), tipografia Montserrat/Inter
+   e fundos temáticos: show de rock (hero), Morumbi tricolor (Sobre) e Hyrule (Projetos).
+   Arte original como homenagem; a foto do show é do próprio Tiago.
+   ========================================================================== */
+
+:root {
+    --red: #e3242b;
+    --red-deep: #a3131a;
+    --ink: #0f0f11;
+    --surface: #17171a;
+    --surface-2: #1d1d21;
+    --line: rgba(255, 255, 255, 0.08);
+    --muted: #a1a1aa;
+    --text: #f4f4f5;
+
+    --primaria: var(--red-deep);
+    --secundaria: var(--red);
+    --vermelho-vivo: #ff3b42;
+    --bg-base: var(--ink);
+    --bg-surface: var(--surface);
+    --border-glass: var(--line);
+    --text-main: var(--text);
+    --text-muted: var(--muted);
+
+    --tri-red: #e30613;
+    --tri-white: #f5f5f5;
+    --tri-black: #0b0b0d;
+    --tricolor-stripe: linear-gradient(90deg, var(--tri-red) 0 33.33%, var(--tri-white) 33.33% 66.66%, var(--tri-black) 66.66% 100%);
+
+    --font-display: "Montserrat", "Inter", system-ui, sans-serif;
+    --radius: 14px;
+}
+
+body {
+    background: var(--ink);
+}
+
+h1,
+h2,
+h3,
+.nav-brand,
+.info-projetos,
+.info-exp,
+.secao-titulo {
+    font-family: var(--font-display);
+}
+
+::selection {
+    background: var(--red);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Fundo antigo (partículas/grade neon) desligado: visual limpo. */
+.particulas,
+.grid-neural {
+    display: none;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    padding: 0.6rem 1rem;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+    border-radius: 6px;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 1001;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+/* ---------- Navegação ---------- */
+.navegacao {
+    background: rgba(15, 15, 17, 0.82);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+}
+
+.nav-brand {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+    color: #fff;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+}
+
+.nav-brand-dot {
+    color: var(--red);
+}
+
+.menu-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.menu-link::after {
+    background: var(--red);
+    box-shadow: none;
+}
+
+/* ---------- Seções em largura total com fundo temático ---------- */
+section,
+.cabecalho {
+    position: relative;
+    isolation: isolate;
+}
+
+.theme-morumbi::before,
+.theme-hyrule::before,
+.theme-show::before,
+.theme-dusk::before,
+.cabecalho::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Hero clean e minimalista: fundo sólido, só um brilho vermelho discreto atrás da foto. */
+.cabecalho {
+    min-height: 100svh;
+    padding: 7rem clamp(1.25rem, 5vw, 3rem) 4rem;
+}
+
+.cabecalho::before {
+    background:
+        radial-gradient(circle at 74% 48%, rgba(227, 36, 43, 0.12) 0%, transparent 38%),
+        var(--ink);
+    transition: filter 0.3s ease;
+}
+
+/* Certificações: céu roxo do fim do mundo — máscara tribal numa ponta, lua de frente na outra
+   e um viajante com a máscara no meio, embaixo dos cards (arte original, homenagem). */
+.theme-dusk {
+    padding-bottom: clamp(200px, 22vw, 320px);
+}
+
+.theme-dusk::before {
+    background:
+        linear-gradient(180deg, var(--ink) 0%, transparent 8%, transparent 92%, var(--ink) 100%),
+        url("/img/bg-dusk.svg") center bottom / cover no-repeat,
+        #1a0a2a;
+}
+
+.theme-dusk .section-tag {
+    color: #c9a2ff;
+}
+
+/* Arte enviada pelo Tiago (com permissão dos autores; créditos no rodapé da seção). */
+.dusk-art {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.dusk-art--mask {
+    top: clamp(4rem, 7vw, 6rem);
+    left: calc(-1 * clamp(80px, 10vw, 170px));
+    width: clamp(160px, 21vw, 340px);
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(181, 140, 255, 0.45));
+    transform: rotate(-8deg);
+}
+
+.dusk-art--moon {
+    top: clamp(0.5rem, 1.5vw, 1.5rem);
+    right: clamp(0.5rem, 2vw, 2rem);
+    width: clamp(170px, 24vw, 380px);
+    height: auto;
+    filter: drop-shadow(0 0 50px rgba(255, 122, 46, 0.4)) drop-shadow(0 0 90px rgba(123, 63, 255, 0.45));
+}
+
+.dusk-credit {
+    position: absolute;
+    right: clamp(1rem, 3vw, 2.5rem);
+    bottom: 0.8rem;
+    margin: 0;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 4px #000;
+}
+
+.dusk-credit a {
+    color: #ffcf7a;
+}
+
+/* Contagem decorativa do "Dia Final" (os 3 dias antes da lua cair). */
+.dusk-countdown {
+    display: table;
+    margin: 0 auto 1rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(255, 179, 71, 0.5);
+    border-radius: 999px;
+    background: rgba(18, 6, 31, 0.7);
+    color: #ffcf7a;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.theme-dusk .section-header {
+    text-align: center;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.theme-dusk .secao-titulo::after {
+    left: 50%;
+    transform: translateX(-50%);
+    background: #b58cff;
+}
+
+.theme-dusk .secao-subtitulo {
+    color: #ddd0f0;
+}
+
+/* Trajetória profissional: a foto do show (Slipknot, Knotfest) atrás dos cards. */
+.theme-show::before {
+    background:
+        linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.72) 18%, rgba(15, 15, 17, 0.8) 82%, var(--ink) 100%),
+        url("/img/bg-show.webp") center 35% / cover no-repeat;
+}
+
+.theme-show .secao-subtitulo {
+    color: #d6d6dc;
+}
+
+/* Palco com a banda mascarada (ilustração original) ao lado do backstage pass. */
+.encore {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    max-width: 1200px;
+    margin: 5rem auto 0;
+}
+
+.show-stage {
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 60px rgba(227, 36, 43, 0.15);
+    background: #12080a;
+}
+
+.show-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+.encore .backstage-pass {
+    margin: 3rem auto 0;
+}
+
+body.is-encore .cabecalho::before {
+    animation: encore-flash 0.35s steps(2) infinite;
+}
+
+@keyframes encore-flash {
+    50% { filter: brightness(1.7) saturate(1.4); }
+}
+
+/* Hero em duas colunas (texto | foto), como as referências. */
+.hero-content {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    text-align: left;
+}
+
+.hero-content > * {
+    grid-column: 1;
+}
+
+.hero-content > .perfil-wrapper {
+    grid-column: 2;
+    grid-row: 1 / span 9;
+    justify-self: center;
+}
+
+.hero-badges {
+    justify-content: flex-start;
+    margin-bottom: 1.4rem;
+}
+
+.status-pill {
+    border-radius: 6px;
+    font-size: 0.76rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    color: #e4e4e7;
+}
+
+.status-pill:hover {
+    box-shadow: none;
+    border-color: var(--red);
+}
+
+.pulse-dot {
+    box-shadow: none;
+}
+
+.tour-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--red);
+    margin-bottom: 0.6rem;
+}
+
+.hero-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 0.9rem;
+}
+
+.cabecalho-sub-titulo {
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+}
+
+.typewriter-text {
+    border-right-color: var(--red);
+}
+
+.hero-bio {
+    margin-left: 0;
+    color: #d4d4d8;
+}
+
+.hero-actions,
+.hero-socials {
+    justify-content: flex-start;
+}
+
+.btn-agent {
+    justify-self: start;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Foto com círculo vermelho atrás (referência "Design"). */
+.perfil-wrapper {
+    width: clamp(220px, 32vw, 380px);
+    height: clamp(220px, 32vw, 380px);
+    margin: 0;
+}
+
+.perfil-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff4a50, var(--red-deep) 70%);
+    z-index: -1;
+}
+
+.orbit-ring {
+    display: none;
+}
+
+.foto-perfil {
+    width: 100%;
+    height: 100%;
+    border: 6px solid var(--ink);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+    animation: none;
+}
+
+.hero-cert-seal {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Botões ---------- */
+.btn-primary {
+    background: var(--red);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.btn-primary:hover {
+    background: #ff3b42;
+    box-shadow: 0 10px 24px rgba(227, 36, 43, 0.3);
+}
+
+.btn-outline,
+.social-chip {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--line);
+}
+
+.btn-outline:hover,
+.social-chip:hover {
+    border-color: var(--red);
+    box-shadow: none;
+}
+
+/* ---------- Cabeçalhos de seção (rótulo numerado + título) ---------- */
+section {
+    padding-top: clamp(4rem, 9vw, 6.5rem);
+    padding-bottom: clamp(4rem, 9vw, 6.5rem);
+}
+
+.section-header {
+    text-align: left;
+    margin-bottom: 2.6rem;
+}
+
+.section-tag {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+}
+
+.secao-titulo {
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    letter-spacing: -0.02em;
+    position: relative;
+    padding-bottom: 0.8rem;
+}
+
+.secao-titulo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 56px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--red);
+}
+
+.secao-subtitulo {
+    margin: 0;
+    max-width: 640px;
+}
+
+/* ---------- Cartões: superfícies sólidas, sem neon ---------- */
+.sobre-caixa,
+.cert-card,
+.cert-specialist,
+.exp-card,
+.habilidade-card,
+.formulario-contato,
+.chat-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.sobre-caixa:hover,
+.cert-card:hover,
+.exp-card:hover,
+.habilidade-card:hover {
+    border-color: rgba(227, 36, 43, 0.6);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    transform: translateY(-4px);
+}
+
+.red-top-bar {
+    background: var(--red);
+    box-shadow: none;
+}
+
+.metrica-valor {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--red);
+    text-shadow: none;
+}
+
+.spec-chip,
+.exp-tags span {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--line);
+    box-shadow: none;
+}
+
+/* ---------- Sobre: Morumbi à noite + escudo tricolor ---------- */
+.theme-morumbi::before {
+    background:
+        linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.6) 16%, rgba(15, 15, 17, 0.62) 84%, var(--ink) 100%),
+        url("/img/bg-morumbi.webp") center 70% / cover no-repeat;
+}
+
+.theme-morumbi .sobre-caixa {
+    background: rgba(23, 23, 26, 0.86);
+}
+
+.tricolor-shield {
+    position: absolute;
+    top: clamp(3rem, 8vw, 5.5rem);
+    right: clamp(0.5rem, 3vw, 2rem);
+    width: clamp(70px, 11vw, 130px);
+    height: auto;
+    opacity: 0.9;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+    pointer-events: none;
+}
+
+/* ---------- Projetos: Hyrule (verde, triângulos dourados e a espada) ---------- */
+.theme-hyrule::before {
+    background:
+        linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.25) 14%, rgba(15, 15, 17, 0.2) 86%, var(--ink) 100%),
+        url("/img/bg-hyrule.svg") center / cover no-repeat;
+}
+
+.theme-hyrule .section-tag {
+    color: #ffd84a;
+}
+
+.theme-hyrule .secao-titulo::after {
+    background: #ffd84a;
+}
+
+.theme-hyrule .secao-subtitulo {
+    color: #cfe9d2;
+}
+
+/* Espada no pedestal, no canto do cabeçalho (fica sempre visível, fora dos cards). */
+.master-sword {
+    position: absolute;
+    top: clamp(1rem, 3vw, 2rem);
+    right: clamp(0.5rem, 4vw, 3rem);
+    width: auto;
+    height: clamp(150px, 17vw, 250px);
+    pointer-events: none;
+    filter: drop-shadow(0 0 24px rgba(159, 227, 255, 0.35));
+    transition: filter 0.6s ease;
+}
+
+body.is-sword-awake .master-sword {
+    animation: sword-awake 1s ease-in-out infinite alternate;
+}
+
+@keyframes sword-awake {
+    from { filter: drop-shadow(0 0 24px rgba(159, 227, 255, 0.5)); }
+    to { filter: drop-shadow(0 0 60px rgba(159, 227, 255, 1)) brightness(1.35); }
+}
+
+/* ---------- Stack: laboratório na hora de escolher o inicial (3 pokébolas na mesa) ---------- */
+.theme-lab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.35) 14%, rgba(15, 15, 17, 0.45) 86%, var(--ink) 100%),
+        url("/img/bg-lab.svg") center 75% / cover no-repeat;
+}
+
+.theme-lab .habilidade-card {
+    background: rgba(23, 23, 26, 0.88);
+}
+
+/* ---------- Habilidades com "tipo" (homenagem a Pokémon) ---------- */
+.skill-type {
+    align-self: center;
+    margin-bottom: 0.45rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.type-psychic { background: #f95587; }
+.type-steel { background: #8f90a8; }
+.type-flying { background: #8d74e0; }
+.type-water { background: #4f7ee8; }
+.type-electric { background: #e8be12; color: #1b1b1b; text-shadow: none; }
+.type-fire { background: #e57224; }
+.type-fairy { background: #c96fa0; }
+.type-dark { background: #5c4636; }
+
+/* ---------- Backstage pass (Sobre) ---------- */
+.backstage-pass {
+    position: relative;
+    width: min(100%, 480px);
+    margin: 5rem auto 0;
+    padding: 1.3rem 1.3rem 1rem;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #1c1c20, #131316);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    transform: rotate(-2deg);
+    transition: transform 0.35s ease;
+}
+
+.backstage-pass:hover {
+    transform: rotate(0) translateY(-4px);
+}
+
+.pass-lanyard {
+    position: absolute;
+    top: -3rem;
+    left: 50%;
+    width: 42px;
+    height: 3.4rem;
+    transform: translateX(-50%);
+    background: var(--tricolor-stripe);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.pass-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.7rem;
+    margin-bottom: 1rem;
+    background: var(--red);
+    border-radius: 6px;
+}
+
+.pass-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    color: #fff;
+}
+
+.pass-access {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 4px;
+}
+
+.pass-body {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pass-photo {
+    flex-shrink: 0;
+    width: clamp(110px, 30vw, 150px);
+    height: clamp(110px, 30vw, 150px);
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.pass-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+.pass-role {
+    color: #e4e4e7;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.pass-loves {
+    color: var(--muted);
+    font-size: 0.78rem;
+    margin-top: 0.2rem;
+}
+
+.pass-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin: 1rem 0 0.8rem;
+}
+
+.pass-meta dt {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--red);
+    letter-spacing: 1px;
+}
+
+.pass-meta dd {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.pass-barcode {
+    height: 30px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg,
+            #f5f5f5 0 2px, transparent 2px 4px, #f5f5f5 4px 5px, transparent 5px 8px,
+            #f5f5f5 8px 11px, transparent 11px 12px, #f5f5f5 12px 13px, transparent 13px 16px);
+    opacity: 0.8;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    position: relative;
+    border-top: none;
+    padding-top: 3rem;
+}
+
+.tricolor-band {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    height: 4px;
+}
+
+.tricolor-band span {
+    flex: 1;
+}
+
+.tricolor-band span:nth-child(1) { background: var(--tri-red); }
+.tricolor-band span:nth-child(2) { background: var(--tri-white); }
+.tricolor-band span:nth-child(3) { background: #2a2a2e; }
+
+.rodape-fan {
+    color: #e4e4e7;
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- Ocarina (easter egg) ---------- */
+.ocarina {
+    position: fixed;
+    left: max(16px, env(safe-area-inset-left));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 890;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.ocarina-toggle {
+    width: 52px;
+    height: 52px;
+    padding: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(124, 160, 255, 0.5);
+    background: #10162e;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.ocarina-toggle:hover {
+    transform: translateY(-3px);
+}
+
+.ocarina-toggle svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ocarina-toggle[aria-expanded="true"] {
+    border-color: #fff;
+}
+
+.ocarina-panel {
+    width: min(320px, calc(100vw - 32px));
+    max-height: calc(100svh - 110px);
+    overflow-y: auto;
+    padding: 1rem 1rem 0.8rem;
+    border-radius: var(--radius);
+    background: #0e1328;
+    border: 1px solid rgba(124, 160, 255, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    color: #e8edff;
+}
+
+.ocarina-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ocarina-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: #ffd75e;
+}
+
+.ocarina-close {
+    background: none;
+    border: 0;
+    color: #c7d6ff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.ocarina-hint {
+    font-size: 0.78rem;
+    color: #b8c4e8;
+    margin: 0.4rem 0 0.6rem;
+}
+
+.ocarina-staff {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 8px;
+    margin-bottom: 0.7rem;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(180deg, transparent 0 7px, rgba(255, 255, 255, 0.22) 7px 8px),
+        rgba(0, 0, 0, 0.35);
+}
+
+.ocarina-note {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #1b1b1b;
+    background: #ffd75e;
+}
+
+.ocarina-note--A { background: #4f7cff; color: #fff; }
+.ocarina-note--up { transform: translateY(-8px); }
+.ocarina-note--down { transform: translateY(8px); }
+.ocarina-note--left { transform: translateY(4px); }
+.ocarina-note--right { transform: translateY(-4px); }
+
+.ocarina-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(3, 44px);
+    justify-content: center;
+    gap: 4px;
+}
+
+.ocarina-btn {
+    border: 0;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    background: #ffd75e;
+    color: #1b1b1b;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.ocarina-btn--up { grid-area: 1 / 2; }
+.ocarina-btn--left { grid-area: 2 / 1; }
+.ocarina-btn--A { grid-area: 2 / 2; background: #4f7cff; color: #fff; }
+.ocarina-btn--right { grid-area: 2 / 3; }
+.ocarina-btn--down { grid-area: 3 / 2; }
+
+.ocarina-btn:active,
+.ocarina-btn.is-hit {
+    animation: note-hit 0.25s ease;
+}
+
+@keyframes note-hit {
+    50% { transform: scale(0.86); filter: brightness(1.4); }
+}
+
+.ocarina-status {
+    min-height: 1.3em;
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.8rem;
+    color: #ffd75e;
+    text-align: center;
+}
+
+.ocarina-songbook summary {
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #c7d6ff;
+}
+
+.ocarina-songbook-list {
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+}
+
+.ocarina-songbook-list li {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.ocarina-songbook-notes {
+    font-family: "JetBrains Mono", monospace;
+    color: #ffd75e;
+    letter-spacing: 2px;
+}
+
+.ocarina-songbook-list small {
+    color: #9fb0dd;
+}
+
+/* ---------- Modo Lua (homenagem a Majora's Mask, arte original) ---------- */
+.moon-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 120%, rgba(255, 90, 31, 0.35), transparent 60%);
+    animation: fade-in 1.2s ease both;
+}
+
+.moon {
+    --size: min(62vw, 520px);
+    position: absolute;
+    left: 50%;
+    top: calc(-1 * var(--size) * 0.45 + var(--moon-progress, 0) * 45vh);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(circle at 30% 35%, rgba(120, 70, 20, 0.35) 0 7%, transparent 8%),
+        radial-gradient(circle at 62% 28%, rgba(120, 70, 20, 0.3) 0 5%, transparent 6%),
+        radial-gradient(circle at 70% 62%, rgba(120, 70, 20, 0.32) 0 9%, transparent 10%),
+        radial-gradient(circle at 35% 30%, #fff1c4, #f2b552 55%, #b8621b 100%);
+    box-shadow: 0 0 80px rgba(255, 120, 40, 0.55), inset -30px -40px 80px rgba(70, 20, 0, 0.55);
+    transition: top 1s linear;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+.moon-banner {
+    position: fixed;
+    top: 78px;
+    left: 50%;
+    z-index: 950;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem 1rem;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 0.6rem 1rem;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 200, 120, 0.5);
+    background: rgba(12, 6, 20, 0.9);
+    color: #ffe2b0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(0.72rem, 2vw, 0.92rem);
+    animation: fade-in 0.6s ease both;
+}
+
+.moon-reset {
+    border: 1px solid #ffe2b0;
+    background: transparent;
+    color: #ffe2b0;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+/* ---------- Festa da torcida ---------- */
+.crowd-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    top: -5vh;
+    left: var(--x);
+    width: 10px;
+    height: 16px;
+    background: var(--color);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    animation: confetti-fall 3.6s var(--delay) cubic-bezier(0.25, 0.6, 0.5, 1) forwards;
+}
+
+@keyframes confetti-fall {
+    to { transform: translate(var(--drift), 112vh) rotate(var(--spin)); }
+}
+
+.crowd-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 14vh;
+    z-index: 1501;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 0.9rem 1.4rem;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--tri-red), #a1000f 50%, var(--tri-black));
+    border: 2px solid #fff;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(0.9rem, 2.6vw, 1.2rem);
+    text-align: center;
+    animation: banner-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes banner-pop {
+    from { transform: translateX(-50%) scale(0.4); opacity: 0; }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+    .encore {
+        grid-template-columns: 1fr;
+        margin-top: 3.5rem;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content > *,
+    .hero-content > .perfil-wrapper {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .hero-content > .perfil-wrapper {
+        order: -1;
+        margin-bottom: 2rem;
+    }
+
+    .hero-badges,
+    .hero-actions,
+    .hero-socials {
+        justify-content: center;
+    }
+
+    .btn-agent {
+        justify-self: center;
+    }
+
+    .hero-bio {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cabecalho::before {
+        background:
+            radial-gradient(circle at 50% 22%, rgba(227, 36, 43, 0.12) 0%, transparent 45%),
+            var(--ink);
+    }
+
+    .theme-dusk::before {
+        background:
+            linear-gradient(180deg, var(--ink) 0%, transparent 6%, transparent 94%, var(--ink) 100%),
+            url("/img/bg-dusk.svg") center bottom / cover no-repeat,
+            #1a0a2a;
+    }
+
+    .theme-dusk {
+        padding-top: 13rem;
+    }
+
+    .dusk-art--mask {
+        top: 4.5rem;
+        left: -60px;
+        width: 140px;
+    }
+
+    .dusk-art--moon {
+        top: 3rem;
+        width: 160px;
+    }
+
+    .dusk-credit {
+        left: 1rem;
+        text-align: center;
+    }
+
+    .theme-show::before {
+        background:
+            linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.78) 10%, rgba(15, 15, 17, 0.9) 60%, var(--ink) 100%),
+            url("/img/bg-show-mobile.webp") center top / 100% auto no-repeat,
+            var(--ink);
+    }
+
+    /* Seção alta no celular: o desenho fica no topo (Triforce) e o resto é um gradiente verde. */
+    .theme-hyrule::before {
+        background:
+            linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.2) 6%, rgba(15, 15, 17, 0.2) 94%, var(--ink) 100%),
+            url("/img/bg-hyrule.svg") center top / auto 640px no-repeat,
+            linear-gradient(180deg, #05140d 0%, #0b2a18 35%, #123d22 100%);
+    }
+
+    .theme-lab::before {
+        background:
+            linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.35) 8%, rgba(15, 15, 17, 0.6) 92%, var(--ink) 100%),
+            url("/img/bg-lab.svg") center bottom / auto 620px no-repeat,
+            linear-gradient(180deg, #1b2433 0%, #151b26 100%);
+    }
+
+    .theme-morumbi::before {
+        background:
+            linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.55) 10%, rgba(15, 15, 17, 0.75) 90%, var(--ink) 100%),
+            url("/img/bg-morumbi.webp") center top / auto 760px repeat-y,
+            var(--ink);
+    }
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        padding-top: 6rem;
+    }
+
+    .perfil-wrapper {
+        width: min(62vw, 240px);
+        height: min(62vw, 240px);
+    }
+
+    .tour-badge {
+        letter-spacing: 0.12em;
+        font-size: 0.7rem;
+    }
+
+    .tricolor-shield {
+        top: 1.5rem;
+        width: 56px;
+        opacity: 0.75;
+    }
+
+    .master-sword {
+        top: 1rem;
+        height: 120px;
+    }
+
+    .pass-body {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .backstage-pass,
+    .backstage-pass:hover {
+        transform: none;
+    }
+
+    .ocarina-toggle {
+        width: 46px;
+        height: 46px;
+    }
+
+    .moon-banner {
+        top: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.is-encore .cabecalho::before,
+    body.is-sword-awake .master-sword,
+    .confetti {
+        animation: none;
+    }
+
+    .moon {
+        transition: none;
+    }
+
+    .sobre-caixa:hover,
+    .cert-card:hover,
+    .exp-card:hover,
+    .habilidade-card:hover,
+    .backstage-pass,
+    .backstage-pass:hover {
+        transform: none;
+    }
+}
+
+/* Navbar entre tablet deitado e notebook pequeno: menu mais compacto para caber tudo. */
+@media (min-width: 961px) and (max-width: 1180px) {
+    .navegacao {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .nav-container {
+        gap: 0.8rem;
+    }
+
+    .menu {
+        gap: 0.9rem;
+    }
+
+    .menu-link {
+        font-size: 0.72rem;
+        letter-spacing: 0.01em;
+    }
+
+    .nav-agent-link {
+        padding: 0.3rem 0.65rem;
+        font-size: 0.76rem;
+    }
+
+    .nav-actions {
+        gap: 0.4rem;
+    }
+}

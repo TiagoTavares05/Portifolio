@@ -4,18 +4,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#16070a">
+    <meta name="theme-color" content="#0b0b0d">
+    <meta name="color-scheme" content="dark">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Portfólio de Tiago Freitas dos Santos Tavares — Desenvolvedor de IA | AI Engineer certificado pelo Google Cloud (Professional Cloud Architect, Generative AI Leader & Gemini Enterprise Specialist). Especialista em Python, Google ADK, Agent Platform, MCP, RAG e GCP.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Press+Start+2P&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <title>Tiago Tavares | Desenvolvedor de IA &amp; AI Engineer — Google Cloud Certified</title>
-    <!-- Gerado por `npm run bundle` a partir de js/app.js (não editar à mão). -->
-    <script src="js/app.bundle.js" defer></script>
+    <link rel="canonical" href="https://portifolio-nine-sable.vercel.app/">
+    <meta name="author" content="Tiago Freitas dos Santos Tavares">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+
+    <!-- Open Graph (pré-visualização em WhatsApp, LinkedIn, Facebook...) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Tiago Tavares">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:url" content="https://portifolio-nine-sable.vercel.app/">
+    <meta property="og:title" content="Tiago Tavares | Desenvolvedor de IA &amp; AI Engineer — Google Cloud Certified">
+    <meta property="og:description" content="Desenvolvedor de IA | AI Engineer certificado pelo Google Cloud (Professional Cloud Architect, Generative AI Leader &amp; Gemini Enterprise Specialist). Python, Google ADK, agentes, MCP, RAG e GCP.">
+    <meta property="og:image" content="https://portifolio-nine-sable.vercel.app/img/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tiago Tavares — Desenvolvedor de IA &amp; AI Engineer, Google Cloud Certified">
+    <meta property="profile:first_name" content="Tiago">
+    <meta property="profile:last_name" content="Tavares">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tiago Tavares | Desenvolvedor de IA &amp; AI Engineer — Google Cloud Certified">
+    <meta name="twitter:description" content="Desenvolvedor de IA | AI Engineer certificado pelo Google Cloud (Professional Cloud Architect, Generative AI Leader &amp; Gemini Enterprise Specialist). Python, Google ADK, agentes, MCP, RAG e GCP.">
+    <meta name="twitter:image" content="https://portifolio-nine-sable.vercel.app/img/og-image.jpg">
+    <meta name="twitter:image:alt" content="Tiago Tavares — Desenvolvedor de IA &amp; AI Engineer, Google Cloud Certified">
+
+    <!-- Dados estruturados (Google) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://portifolio-nine-sable.vercel.app/#person",
+        "name": "Tiago Freitas dos Santos Tavares",
+        "alternateName": "Tiago Tavares",
+        "url": "https://portifolio-nine-sable.vercel.app/",
+        "image": "https://portifolio-nine-sable.vercel.app/img/tiago.jpeg",
+        "jobTitle": "Desenvolvedor de IA / AI Engineer",
+        "worksFor": { "@type": "Organization", "name": "Gentrop", "url": "https://www.gentrop.com" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "UNISANTA - Universidade Santa Cecília" },
+        "knowsAbout": ["Inteligência Artificial", "Python", "Google Agent Development Kit (ADK)", "Model Context Protocol (MCP)", "RAG", "Google Cloud Platform", "Gemini Enterprise"],
+        "knowsLanguage": ["pt-BR", "en"],
+        "sameAs": [
+            "https://www.linkedin.com/in/tiagofreitastavares",
+            "https://github.com/TiagoTavares05"
+        ]
+    }
+    </script>
+        <title>Tiago Tavares | Desenvolvedor de IA &amp; AI Engineer — Google Cloud Certified</title>
+    <!-- Fontes, CSS e TypeScript são empacotados pelo Vite (src/main.ts). -->
+    <script type="module" src="/src/main.ts"></script>
 </head>
 
 <body data-ambient="red">
+    <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Fundo Neural & Luz Ambiente Dinâmica -->
     <div class="particulas" aria-hidden="true"></div>
@@ -24,7 +76,7 @@
     <!-- Navegação -->
     <nav class="navegacao" aria-label="Menu principal">
         <div class="nav-container">
-            <a href="#inicio" class="nav-brand">Tiago Tavares</a>
+            <a href="#inicio" class="nav-brand">Tiago Tavares<span class="nav-brand-dot">.</span></a>
             <ul class="menu" id="menu-principal">
                 <li><a href="#inicio" class="menu-link" data-i18n="nav.home">Início</a></li>
                 <li><a href="#sobre" class="menu-link" data-i18n="nav.about">Sobre</a></li>
@@ -53,25 +105,17 @@
         <!-- HERO / INÍCIO -->
         <header id="inicio" class="cabecalho">
             <div class="hero-content">
-                <div class="hero-badges">
-                    <a href="#certificacoes" class="status-pill red-pill">
-                        <span class="pulse-dot"></span>
-                        Google Cloud Certified: Professional Cloud Architect
-                    </a>
-                    <a href="#certificacoes" class="status-pill crimson-pill">
-                        ✦ Generative AI Leader &amp; 2x Gemini Enterprise Specialist
-                    </a>
-                </div>
 
                 <div class="perfil-wrapper">
                     <div class="orbit-ring"></div>
-                    <img src="./img/tiago.jpeg" width="328" height="328" alt="Foto de Tiago Tavares" class="foto-perfil" data-i18n-attr="alt:hero.photoAlt">
+                    <img src="/img/tiago.jpeg" width="328" height="328" alt="Foto de Tiago Tavares" class="foto-perfil" data-i18n-attr="alt:hero.photoAlt">
                     <a href="#certificacoes" class="hero-cert-link" title="Google Cloud Certified — Professional Cloud Architect" data-i18n-attr="title:hero.sealTitle">
-                        <img src="./img/cert-professional-cloud-architect.webp" width="600" height="600" alt="Selo Google Cloud Professional Cloud Architect" class="hero-cert-seal" data-i18n-attr="alt:hero.sealAlt">
+                        <img src="/img/cert-professional-cloud-architect.webp" width="600" height="600" alt="Selo Google Cloud Professional Cloud Architect" class="hero-cert-seal" data-i18n-attr="alt:hero.sealAlt">
                     </a>
                 </div>
 
-                <h1>Tiago Tavares</h1>
+                <p class="tour-badge" data-i18n="hero.tour">AI ENGINEER · GOOGLE CLOUD CERTIFIED</p>
+                <h1 class="hero-name">Tiago Tavares</h1>
                 <p class="cabecalho-sub-titulo">
                     <span class="role-prefix" data-i18n="hero.rolePrefix">Desenvolvedor de IA //</span>
                     <span id="typewriter" class="typewriter-text">Agentes Autônomos com Google ADK &amp; Gemini Enterprise</span>
@@ -107,9 +151,10 @@
         </header>
 
         <!-- SOBRE MIM -->
-        <section id="sobre" class="sobre">
+        <section id="sobre" class="sobre theme-morumbi">
+            <img src="/img/tricolor-shield.svg" width="200" height="220" alt="" class="tricolor-shield" aria-hidden="true">
             <div class="section-header">
-                <span class="section-tag" data-i18n="about.tag">// PERFIL &amp; TRAJETÓRIA</span>
+                <span class="section-tag" data-i18n="about.tag">01 — PERFIL &amp; TRAJETÓRIA</span>
                 <h2 class="secao-titulo" data-i18n="about.title">Sobre Mim</h2>
             </div>
 
@@ -139,9 +184,12 @@
         </section>
 
         <!-- CERTIFICAÇÕES GOOGLE CLOUD -->
-        <section id="certificacoes" class="certificacoes">
+        <section id="certificacoes" class="certificacoes theme-dusk">
+            <img src="/img/majora-mask.webp" width="640" height="640" loading="lazy" decoding="async" alt="" aria-hidden="true" class="dusk-art dusk-art--mask">
+            <img src="/img/majora-moon.webp" width="720" height="753" loading="lazy" decoding="async" alt="" aria-hidden="true" class="dusk-art dusk-art--moon">
             <div class="section-header">
-                <span class="section-tag" data-i18n="certs.tag">// CREDENCIAIS OFICIAIS VERIFICADAS</span>
+                <p class="dusk-countdown" aria-hidden="true"><span data-i18n="moon.day3">Aurora do Dia Final</span> · 72:00</p>
+                <span class="section-tag" data-i18n="certs.tag">02 — CREDENCIAIS OFICIAIS</span>
                 <h2 class="secao-titulo" data-i18n="certs.title">Certificações Google Cloud</h2>
                 <p class="secao-subtitulo" data-i18n="certs.subtitle">Reconhecimento oficial em IA Generativa, Arquitetura de Agentes e Implantação Corporativa</p>
             </div>
@@ -287,12 +335,13 @@
                     </div>
                 </div>
             </div>
+            <p class="dusk-credit"><span data-i18n="certs.artCredit">Arte:</span> máscara 3D por Stardemy · lua por Jonathan (<a href="https://www.instagram.com/lidrol14/" target="_blank" rel="noopener noreferrer">@lidrol14</a>)</p>
         </section>
 
         <!-- EXPERIÊNCIA PROFISSIONAL (CARDS PERSONALIZADOS POR EMPRESA) -->
-        <section id="exp" class="exp">
+        <section id="exp" class="exp theme-show">
             <div class="section-header">
-                <span class="section-tag" data-i18n="exp.tag">// TRAJETÓRIA &amp; IMPACTO</span>
+                <span class="section-tag" data-i18n="exp.tag">03 — TRAJETÓRIA &amp; IMPACTO</span>
                 <h2 class="secao-titulo" data-i18n="exp.title">Experiência Profissional</h2>
                 <p class="secao-subtitulo" data-i18n="exp.subtitle">Cada etapa com sua identidade e evolução técnica</p>
             </div>
@@ -391,50 +440,58 @@
         </section>
 
         <!-- HABILIDADES TÉCNICAS / STACK -->
-        <section id="habilidade" class="habilidade">
+        <section id="habilidade" class="habilidade theme-lab">
             <div class="section-header">
-                <span class="section-tag" data-i18n="skills.tag">// ECOSSISTEMA TÉCNICO</span>
+                <span class="section-tag" data-i18n="skills.tag">04 — ECOSSISTEMA TÉCNICO</span>
                 <h2 class="secao-titulo" data-i18n="skills.title">Stack &amp; Habilidades</h2>
             </div>
 
             <div class="habilidade-caixa">
                 <div class="habilidade-card" title="Python (AsyncIO, Pydantic, SQLAlchemy, FastAPI)">
                     <img src="img/Python.png" width="512" height="512" loading="lazy" alt="Python" class="habilidade-imagem">
+                    <span class="skill-type type-psychic" data-i18n="skills.types.psychic">🔮 PSÍQUICO</span>
                     <span class="habilidade-nome">Python</span>
                     <span class="habilidade-nivel" data-i18n="skills.python">Core IA</span>
                 </div>
                 <div class="habilidade-card" title="Google Agent Development Kit (ADK)">
                     <img src="img/adk.png" width="512" height="512" loading="lazy" alt="Google ADK" class="habilidade-imagem">
+                    <span class="skill-type type-steel" data-i18n="skills.types.steel">⚙️ AÇO</span>
                     <span class="habilidade-nome">Google ADK</span>
                     <span class="habilidade-nivel" data-i18n="skills.adk">Multi-Agentes</span>
                 </div>
                 <div class="habilidade-card" title="Google Cloud Platform, Agent Platform, Cloud Run, BigQuery">
                     <img src="img/google.png" width="512" height="512" loading="lazy" alt="Google Cloud Platform" class="habilidade-imagem">
+                    <span class="skill-type type-flying" data-i18n="skills.types.flying">🪽 VOADOR</span>
                     <span class="habilidade-nome">Google Cloud</span>
                     <span class="habilidade-nivel" data-i18n="skills.gcp">Agent Platform</span>
                 </div>
                 <div class="habilidade-card" title="SQL, BigQuery &amp; Bancos Relacionais">
                     <img src="img/sql.png" width="773" height="811" loading="lazy" alt="SQL &amp; BigQuery" class="habilidade-imagem">
+                    <span class="skill-type type-water" data-i18n="skills.types.water">💧 ÁGUA</span>
                     <span class="habilidade-nome">SQL / BigQuery</span>
                     <span class="habilidade-nivel" data-i18n="skills.sql">Dados &amp; RAG</span>
                 </div>
                 <div class="habilidade-card" title="TypeScript &amp; JavaScript">
                     <img src="img/js.png" width="512" height="512" loading="lazy" alt="TypeScript / JS" class="habilidade-imagem">
+                    <span class="skill-type type-electric" data-i18n="skills.types.electric">⚡ ELÉTRICO</span>
                     <span class="habilidade-nome">TS / JS</span>
                     <span class="habilidade-nivel" data-i18n="skills.js">Web &amp; Front</span>
                 </div>
                 <div class="habilidade-card" title="HTML5 Semântico">
                     <img src="img/html.png" width="182" height="256" loading="lazy" alt="HTML5" class="habilidade-imagem">
+                    <span class="skill-type type-fire" data-i18n="skills.types.fire">🔥 FOGO</span>
                     <span class="habilidade-nome">HTML5</span>
                     <span class="habilidade-nivel" data-i18n="skills.html">Interfaces</span>
                 </div>
                 <div class="habilidade-card" title="CSS3 Moderno &amp; UI Responsiva">
                     <img src="img/css.png" width="512" height="512" loading="lazy" alt="CSS3" class="habilidade-imagem">
+                    <span class="skill-type type-fairy" data-i18n="skills.types.fairy">✨ FADA</span>
                     <span class="habilidade-nome">CSS3</span>
                     <span class="habilidade-nivel" data-i18n="skills.css">Estilização</span>
                 </div>
                 <div class="habilidade-card" title="Git &amp; GitHub">
                     <img src="img/git.png" width="512" height="512" loading="lazy" alt="Git" class="habilidade-imagem">
+                    <span class="skill-type type-dark" data-i18n="skills.types.dark">🌑 SOMBRIO</span>
                     <span class="habilidade-nome">Git / GitHub</span>
                     <span class="habilidade-nivel" data-i18n="skills.git">Versionamento</span>
                 </div>
@@ -451,9 +508,10 @@
         </section>
 
         <!-- PROJETOS (100% PERSONALIZADOS POR UNIVERSO) -->
-        <section id="projetos" class="projetos">
+        <section id="projetos" class="projetos theme-hyrule">
+            <img src="/img/master-sword.svg" width="320" height="520" alt="" class="master-sword" aria-hidden="true">
             <div class="section-header">
-                <span class="section-tag" data-i18n="projects.tag">// LABORATÓRIO CRIATIVO &amp; ENGENHARIA</span>
+                <span class="section-tag" data-i18n="projects.tag">05 — LABORATÓRIO CRIATIVO</span>
                 <h2 class="secao-titulo" data-i18n="projects.title">Meus Projetos</h2>
                 <p class="secao-subtitulo" data-i18n="projects.subtitle">Passe o mouse ou interaja com cada card — cada projeto tem seu próprio universo visual</p>
             </div>
@@ -569,58 +627,7 @@
                     </div>
                 </article>
 
-                <!-- PROJETO 3: SPOTIFY WEB APP (TEMA PLAYER NEON) -->
-                <article class="projetos-card theme-spotify" data-theme-hover="spotify">
-                    <div class="spotify-topbar">
-                        <span class="spotify-live-pill">
-                            <span class="eq-bars" aria-hidden="true">
-                                <i></i><i></i><i></i><i></i>
-                            </span>
-                            NOW PLAYING • SPOTIFY API
-                        </span>
-                        <span class="spotify-quality">HI-FI WEB</span>
-                    </div>
-
-                    <div class="spotify-cover-wrap">
-                        <img src="img/spo.jpg" width="736" height="736" loading="lazy" alt="Spotify App" class="projetos-imagem spotify-img">
-                        <button type="button" class="spotify-floating-play" aria-pressed="true" aria-label="Pausar animação">
-                            ❚❚
-                        </button>
-                    </div>
-
-                    <div class="caixa-texto-projetos">
-                        <h3 class="info-projetos spotify-title">Spotify Web Experience</h3>
-                        <p class="spotify-artist">Tiago Tavares • Full-Stack &amp; REST API Integration</p>
-
-                        <div class="spotify-player-bar" aria-hidden="true">
-                            <span class="sp-time sp-current-time">01:41</span>
-                            <div class="sp-track">
-                                <div class="sp-fill"></div>
-                                <div class="sp-thumb"></div>
-                            </div>
-                            <span class="sp-time">03:45</span>
-                        </div>
-
-                        <div class="spotify-tags">
-                            <span>Spotify Web API</span>
-                            <span>OAuth 2.0</span>
-                            <span>TypeScript / JS</span>
-                            <span>Dynamic UI</span>
-                        </div>
-
-                        <p class="paragrafo-projetos" data-i18n-html="projects.spotify.desc">
-                            Aplicação web interativa integrada à <strong>Spotify Web API</strong> para exploração de artistas, faixas, playlists e métricas musicais em tempo real, aplicando autenticação segura, consumo assíncrono de APIs REST e design escuro inspirado no player oficial.
-                        </p>
-
-                        <div class="card-footer-actions">
-                            <a href="https://github.com/TiagoTavares05" target="_blank" rel="noopener noreferrer" class="btn-themed btn-spotify" data-i18n="projects.spotify.cta">
-                                🎧 Ouvir Código no GitHub ↗
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- PROJETO 4: PROJETOS JÁ REALIZADOS (AGENTES, MCP & GCP) -->
+                <!-- PROJETO 3: PROJETOS JÁ REALIZADOS (AGENTES, MCP & GCP) -->
                 <article class="projetos-card theme-adk" data-theme-hover="red">
                     <div class="adk-topbar">
                         <span class="adk-badge" data-i18n="projects.adk.badge">✦ PROJETOS CORPORATIVOS &amp; IA</span>
@@ -679,7 +686,7 @@
         <!-- CONTATO -->
         <section id="contatos" class="contatos">
             <div class="section-header">
-                <span class="section-tag" data-i18n="contact.tag">// VAMOS CONVERSAR?</span>
+                <span class="section-tag" data-i18n="contact.tag">06 — VAMOS CONVERSAR?</span>
                 <h2 class="secao-titulo" data-i18n="contact.title">Entre em Contato</h2>
                 <p class="secao-subtitulo" data-i18n="contact.subtitle">Disponível para conexões, projetos de IA e oportunidades como Desenvolvedor de IA / AI Engineer</p>
             </div>
@@ -705,13 +712,67 @@
                     </button>
                 </form>
             </div>
+            <div class="encore">
+                <figure class="show-stage">
+                    <img src="/img/stage-band.svg" width="1200" height="700" loading="lazy" decoding="async" alt="Ilustração cartoon de Tiago tocando guitarra e cantando com a namorada na frente de uma banda de metal mascarada, em um palco com luzes vermelhas" data-i18n-attr="alt:stage.alt">
+                </figure>
+            <article class="backstage-pass" aria-labelledby="passTitle">
+                <div class="pass-lanyard" aria-hidden="true"></div>
+                <header class="pass-header">
+                    <h3 id="passTitle" class="pass-title" data-i18n="pass.title">BACKSTAGE PASS</h3>
+                    <span class="pass-access" data-i18n="pass.access">ACESSO TOTAL</span>
+                </header>
+                <div class="pass-body">
+                    <img src="/img/tiago.jpeg" width="160" height="160" loading="lazy" alt="Foto de Tiago Tavares" data-i18n-attr="alt:hero.photoAlt" class="pass-photo">
+                    <div class="pass-info">
+                        <p class="pass-name" data-i18n="pass.name">Tiago Tavares</p>
+                        <p class="pass-role" data-i18n="pass.role">AI Engineer · Fã de rock & metal</p>
+                        <p class="pass-loves" data-i18n="pass.loves">Rock &amp; Metal · São Paulo FC · Pokémon · Zelda</p>
+                    </div>
+                </div>
+                <dl class="pass-meta">
+                    <div><dt data-i18n="pass.seat">SETOR</dt><dd data-i18n="pass.seatValue">ARQUIBANCADA TRICOLOR</dd></div>
+                    <div><dt data-i18n="pass.gate">PORTÃO</dt><dd data-i18n="pass.gateValue">MORUMBIS</dd></div>
+                </dl>
+                <div class="pass-barcode" aria-hidden="true"></div>
+            </article>
+            </div>
         </section>
     </main>
 
     <!-- RODAPÉ -->
     <footer class="rodape">
+        <div class="tricolor-band" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="rodape-fan" data-i18n="footerFan">Feito ao som de muito rock & metal, com coração tricolor e uma ocarina no bolso.</p>
         <p data-i18n-html="footer">© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader</p>
     </footer>
+
+    <!-- Ocarina (easter egg — homenagem a Zelda; canções e arte originais) -->
+    <aside class="ocarina" id="ocarina" hidden>
+        <button type="button" class="ocarina-toggle" aria-expanded="false" aria-controls="ocarinaPanel" data-i18n-attr="aria-label:ocarina.open;title:ocarina.open" aria-label="Abrir a ocarina (easter egg)" title="Abrir a ocarina (easter egg)">
+            <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M6 26 C6 12, 22 6, 36 8 C50 10, 60 18, 58 28 C56 40, 40 44, 26 42 C14 40, 6 36, 6 26 Z" fill="#4f7cff"/><path d="M50 14 L60 6" stroke="#4f7cff" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="22" r="3" fill="#0b1b4d"/><circle cx="32" cy="20" r="3" fill="#0b1b4d"/><circle cx="42" cy="24" r="3" fill="#0b1b4d"/><circle cx="28" cy="32" r="2.5" fill="#0b1b4d"/><path d="M12 30 C 18 36, 30 38, 40 36" stroke="#c7d6ff" stroke-width="2" fill="none" opacity=".6"/></svg>
+        </button>
+        <div class="ocarina-panel" id="ocarinaPanel" role="dialog" aria-labelledby="ocarinaTitle" hidden>
+            <div class="ocarina-head">
+                <h2 id="ocarinaTitle" class="ocarina-title" data-i18n="ocarina.title">Ocarina do Portfólio</h2>
+                <button type="button" class="ocarina-close" data-i18n-attr="aria-label:ocarina.close" aria-label="Fechar ocarina">✕</button>
+            </div>
+            <p class="ocarina-hint" data-i18n="ocarina.hint">Toque com os botões ou com as setas + tecla A. Algumas canções fazem coisas...</p>
+            <ol class="ocarina-staff" aria-live="polite"></ol>
+            <div class="ocarina-buttons">
+                <button type="button" class="ocarina-btn ocarina-btn--up" data-note="up" aria-label="▲">▲</button>
+                <button type="button" class="ocarina-btn ocarina-btn--left" data-note="left" aria-label="◀">◀</button>
+                <button type="button" class="ocarina-btn ocarina-btn--A" data-note="A" aria-label="A">A</button>
+                <button type="button" class="ocarina-btn ocarina-btn--right" data-note="right" aria-label="▶">▶</button>
+                <button type="button" class="ocarina-btn ocarina-btn--down" data-note="down" aria-label="▼">▼</button>
+            </div>
+            <p class="ocarina-status" role="status"></p>
+            <details class="ocarina-songbook">
+                <summary data-i18n="ocarina.songbook">Livro de canções</summary>
+                <ul class="ocarina-songbook-list"></ul>
+            </details>
+        </div>
+    </aside>
 
     <!-- ASSISTENTE DE IA (Google ADK) — só aparece quando o site roda em http(s) -->
     <aside class="chat-widget" id="chatWidget" hidden>

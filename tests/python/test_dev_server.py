@@ -12,14 +12,15 @@ spec.loader.exec_module(dev_server)
 is_public = dev_server.DevHandler.is_public
 
 
-@pytest.mark.parametrize("path", ["/", "/index.html", "/css/styles.css", "/js/app.bundle.js", "/img/tiago.jpeg",
-                                  "/data/i18n/pt.json", "/cv/Tiago_Tavares_CV_PT.pdf", "/index.html?x=1"])
+@pytest.mark.parametrize("path", ["/", "/index.html", "/assets/index-abc123.js", "/assets/index-abc123.css", "/img/tiago.jpeg",
+                                  "/robots.txt", "/cv/Tiago_Tavares_CV_PT.pdf", "/index.html?x=1"])
 def test_site_files_are_served(path):
     assert is_public(path)
 
 
 @pytest.mark.parametrize("path", ["/.env", "/%2Eenv", "/.git/config", "/.venv/pyvenv.cfg", "/api/chat.py",
                                   "/api/_career_agent/data/perfil.md", "/scripts/dev_server.py", "/requirements.txt",
-                                  "/css/../.env", "/css/%2E%2E/.env", "/img/.hidden", "/package.json", "/css"])
+                                  "/assets/../.env", "/assets/%2E%2E/.env", "/img/.hidden", "/package.json", "/assets",
+                                  "/src/main.ts", "/node_modules/vite/package.json", "/vite.config.ts"])
 def test_private_files_are_blocked(path):
     assert not is_public(path)

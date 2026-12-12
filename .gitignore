@@ -1,5 +1,7 @@
 # Dependências (recriadas com `npm install`)
 node_modules/
+dist/
+*.tsbuildinfo
 
 # Variáveis de ambiente e credenciais — nunca versionar
 .env
@@ -18,6 +20,19 @@ service-account*.json
 .vscode/
 .idea/
 .claude/
+*.swp
+*~
+
+# Caches de ferramentas
+.eslintcache
+.cache/
+.vite/
+.mypy_cache/
+.ruff_cache/
+
+# Relatórios de testes de navegador
+playwright-report/
+test-results/
 
 # Sistema operacional
 .DS_Store
@@ -34,5 +49,18 @@ certified/
 
 # Python
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .venv/
+venv/
+env/
+
+# Rascunhos e imagens soltas na raiz (as do site ficam em public/img/)
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif
+/*.heic
+tmp/
+*.tmp
