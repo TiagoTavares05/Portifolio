@@ -228,17 +228,21 @@
         "songbook": "Songbook",
         "learned": "♪ You played the {song}!",
         "songs": {
-            "moon": {
-                "name": "Song of the Moon",
-                "effect": "The sky darkens and the clock starts ticking. Play it again to undo."
+            "time": {
+                "name": "Song of Time",
+                "effect": "The moon shows up and the 3-day clock starts ticking. Play it again to go back to the first day."
             },
-            "crowd": {
-                "name": "Song of the Stands",
-                "effect": "The tricolor crowd takes over the page."
+            "epona": {
+                "name": "Epona's Song",
+                "effect": "The tricolor crowd comes galloping in and takes over the page."
             },
-            "rock": {
-                "name": "Encore Song",
-                "effect": "Stage lights + a distorted power chord."
+            "bolero": {
+                "name": "Bolero of Fire",
+                "effect": "The stage catches fire: lights and a distorted power chord."
+            },
+            "lullaby": {
+                "name": "Zelda's Lullaby",
+                "effect": "Takes you to Hyrule and awakens the Master Sword."
             }
         }
     },

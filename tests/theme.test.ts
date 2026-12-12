@@ -8,13 +8,13 @@ import { STANDARD_TUNING, frettedFrequency, powerChord } from "../src/bll/Guitar
 describe("OcarinaSongbook", () => {
     test("reconhece a canção pelo fim da sequência, mesmo com notas erradas antes", () => {
         const recognizer = new SongRecognizer();
-        const moon = SONGS.find((s) => s.id === "moon");
+        const moon = SONGS.find((s) => s.id === "time");
         assert.ok(moon);
         recognizer.push("left");
         recognizer.push("A");
         let match = null;
         for (const note of moon.notes) match = recognizer.push(note);
-        assert.equal(match?.id, "moon");
+        assert.equal(match?.id, "time");
         assert.deepEqual(recognizer.played, [], "buffer é limpo após reconhecer");
     });
 

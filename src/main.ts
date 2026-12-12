@@ -126,9 +126,10 @@ class PortfolioApp {
         const crowd = this.#mount(doc.body, (el) => new CrowdCelebration(el, { i18n: this.#i18n }));
         const stage = this.#mount(doc.body, (el) => new StageLights(el, { sound: this.#sound }));
         const onSong = (song: Song): void => {
-            if (song.id === "moon") moon?.toggle();
-            else if (song.id === "crowd") crowd?.celebrate();
-            else if (song.id === "rock") stage?.encore();
+            if (song.id === "time") moon?.toggle();
+            else if (song.id === "epona") crowd?.celebrate();
+            else if (song.id === "bolero") stage?.encore();
+            else if (song.id === "lullaby") this.#awakenSword(doc);
         };
         this.#mount(doc.getElementById("ocarina"), (el) => new OcarinaPanel(el, { sound: this.#sound, i18n: this.#i18n, onSong }));
 
@@ -156,6 +157,14 @@ class PortfolioApp {
     }
 
     /** Monta o componente só se o elemento existir; uma falha isolada não derruba o resto. */
+    /** Zelda's Lullaby: rola até Hyrule e faz a Master Sword brilhar por alguns segundos. */
+    #awakenSword(doc: Document): void {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        doc.getElementById("projetos")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        doc.body.classList.add("is-sword-awake");
+        window.setTimeout(() => doc.body.classList.remove("is-sword-awake"), 4000);
+    }
+
     #mount<C extends Component<Element>>(element: Element | null, factory: (el: HTMLElement) => C): C | null {
         if (!(element instanceof HTMLElement)) return null;
         try {

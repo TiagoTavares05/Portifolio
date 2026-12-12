@@ -226,19 +226,23 @@
         "title": "Ocarina do Portfólio",
         "hint": "Toque com os botões ou com as setas + tecla A. Algumas canções fazem coisas...",
         "songbook": "Livro de canções",
-        "learned": "♪ Você tocou a {song}!",
+        "learned": "♪ Você tocou: {song}!",
         "songs": {
-            "moon": {
-                "name": "Canção da Lua",
-                "effect": "O céu escurece e o relógio começa a correr. Toque de novo para desfazer."
+            "time": {
+                "name": "Canção do Tempo",
+                "effect": "A lua aparece e o relógio de 3 dias começa a correr. Toque de novo para voltar ao primeiro dia."
             },
-            "crowd": {
-                "name": "Canção da Arquibancada",
-                "effect": "A torcida tricolor invade a página."
+            "epona": {
+                "name": "Canção da Epona",
+                "effect": "A torcida tricolor chega galopando e invade a página."
             },
-            "rock": {
-                "name": "Canção do Bis",
-                "effect": "Luzes do palco + power chord distorcido."
+            "bolero": {
+                "name": "Bolero do Fogo",
+                "effect": "O palco pega fogo: luzes e power chord distorcido."
+            },
+            "lullaby": {
+                "name": "Canção de Ninar da Zelda",
+                "effect": "Leva você até Hyrule e desperta a Master Sword."
             }
         }
     },
