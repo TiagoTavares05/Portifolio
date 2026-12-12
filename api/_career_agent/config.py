@@ -18,10 +18,10 @@ def _int(env: dict, name: str, default: int) -> int:
 
 @dataclass(frozen=True)
 class Settings:
-    # Claude Haiku 5.5: o modelo mais rápido e barato da Anthropic. Gemini continua suportado
-    # (basta CHAT_MODEL=gemini-...), útil para comparar.
-    model: str = "claude-haiku-5-5"
-    effort: str = "low"  # Claude: pouco raciocínio, respostas curtas e rápidas
+    # Gemini Flash: tem camada gratuita no Google AI Studio. Claude continua suportado
+    # (CHAT_MODEL=claude-haiku-5-5 + ANTHROPIC_API_KEY).
+    model: str = "gemini-3.8-flash"
+    effort: str = "low"  # só Claude: pouco raciocínio, respostas curtas e rápidas
     temperature: float = 0.3  # só Gemini (o Haiku 5.5 rejeita sampling fora do padrão)
     max_output_tokens: int = 1024
     timeout_s: float = 25.0

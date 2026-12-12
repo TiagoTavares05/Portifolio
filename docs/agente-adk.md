@@ -1,7 +1,7 @@
 # Assistente de IA do portfólio (Google ADK)
 
-Um agente em Python com Google ADK, usando **Claude Haiku 5.5** pela integração nativa do ADK com a
-API da Anthropic (`AnthropicLlm`), responde perguntas sobre a carreira do Tiago num chat
+Um agente em Python com Google ADK, usando **Gemini 3.8 Flash** (camada gratuita do Google AI Studio)
+por padrão, responde perguntas sobre a carreira do Tiago num chat
 flutuante do site. Ele roda como Vercel Function em `/api/chat`.
 
 ## Arquitetura
@@ -37,15 +37,17 @@ Por que essas camadas:
   do rate limit (memória ou Redis). Cada uma tem uma interface (`ProfileRepository`, `CounterStore`)
   e implementações trocáveis.
 - **BLL** concentra as regras e depende só das interfaces da DAL e da porta `AgentRunner`. Assim os
-  testes trocam o Claude por um modelo falso e o Redis por memória.
+  testes trocam o Gemini por um modelo falso e o Redis por memória.
 - **container.py** é o único lugar que escolhe implementações concretas.
 - O ADK pede `root_agent` em `agent.py`; esse arquivo só chama o container.
+- Trocar de modelo é configuração: `CHAT_MODEL=claude-haiku-5-5` + `ANTHROPIC_API_KEY` usa a
+  integração nativa do ADK com a API da Anthropic (`AnthropicLlm`).
 
 ## Segurança
 
 | Risco | Proteção |
 | --- | --- |
-| Vazar a chave da Anthropic | Chave só em variável de ambiente da Vercel; o navegador só fala com `/api/chat` |
+| Vazar a chave do modelo | Chave só em variável de ambiente da Vercel; o navegador só fala com `/api/chat` |
 | Prompt injection | Instrução com regras fixas, mensagens tratadas como dados, `PromptGuard` antes do modelo, sem ferramentas |
 | Usar o chat como LLM grátis | Instrução proíbe tarefas gerais; `PromptGuard` barra pedidos de código, textos, traduções e troca de papel sem chamar o modelo; `OutputGuard` descarta respostas com código, longas (>1500 caracteres) ou que vazem a instrução; `effort=low` e `max_tokens=1024` |
 | Falas do assistente forjadas no histórico | Cada resposta sai assinada (HMAC); falas sem assinatura válida são descartadas |
@@ -55,8 +57,10 @@ Por que essas camadas:
 | Dados pessoais | O perfil é público e revisado; o agente não passa telefone/e-mail; IP guardado só como hash; nada de conteúdo em log |
 | Erros | Respostas com códigos genéricos, sem stack trace |
 
-Recomendado também: criar uma chave só para o site num workspace próprio do Console da Anthropic,
-com limite de gasto mensal (por exemplo US$ 5). Mesmo que tudo falhe, a conta não passa disso.
+Na camada gratuita do Gemini não há cobrança: se o limite gratuito acabar, o chat responde com erro
+até o dia seguinte. Atenção: na camada gratuita o Google pode usar as conversas para melhorar os
+produtos dele (por isso o chat avisa para não enviar dados pessoais). Se um dia usar uma chave paga
+(Gemini ou Claude), defina um limite de gasto no console do provedor.
 
 ## Rodar localmente (Windows / PowerShell)
 
@@ -64,7 +68,7 @@ com limite de gasto mensal (por exemplo US$ 5). Mesmo que tudo falhe, a conta n�
 py -3.13 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-copy .env.example .env      # depois edite .env e cole sua ANTHROPIC_API_KEY
+copy .env.example .env      # depois edite .env e cole sua GOOGLE_API_KEY
 python -m pytest            # testes (não usam a chave)
 python scripts\dev_server.py   # site + chat em http://localhost:3000
 adk web api\_career_agent   # interface de debug do ADK em http://localhost:8000
@@ -72,7 +76,7 @@ adk web api\_career_agent   # interface de debug do ADK em http://localhost:8000
 
 ## Publicar na Vercel
 
-1. Em **Project → Settings → Environment Variables**, cadastre `ANTHROPIC_API_KEY` e
+1. Em **Project → Settings → Environment Variables**, cadastre `GOOGLE_API_KEY` e
    `CHAT_HISTORY_SECRET` (gere com `python -c "import secrets; print(secrets.token_urlsafe(48))"`).
 2. Opcional: adicione o Upstash Redis pela Vercel Marketplace para o rate limit valer entre instâncias.
 3. Faça o deploy. A Vercel instala `requirements.txt` e publica `api/chat.py` como função.

@@ -73,7 +73,7 @@ def main() -> None:
     from _career_agent.config import Settings
 
     if not Settings.from_env().has_credentials:
-        print("Aviso: chave do modelo não definida no .env (ANTHROPIC_API_KEY); o chat vai responder 'unavailable'.")
+        print("Aviso: chave do modelo não definida no .env (GOOGLE_API_KEY); o chat vai responder 'unavailable'.")
     server = ThreadingHTTPServer(("127.0.0.1", port), partial(DevHandler, directory=str(ROOT)))
     print(f"Site + agente em http://localhost:{port}  (Ctrl+C para parar)")
     try:

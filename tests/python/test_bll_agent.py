@@ -65,12 +65,18 @@ def test_guard_short_circuits_model(agent, fake_llm):
     assert fake_llm.requests == []
 
 
-def test_default_model_is_claude_haiku_via_native_adk_integration():
-    from google.adk.models.anthropic_llm import AnthropicGenerateContentConfig, AnthropicLlm
-
+def test_default_model_is_gemini_flash():
     settings = Settings()
     agent = CareerAgentFactory(settings, InstructionBuilder(StubProfiles()), PromptGuard()).create()
-    assert settings.model == "claude-haiku-5-5"
+    assert settings.model == "gemini-3.8-flash" and agent.model == "gemini-3.8-flash"
+    assert agent.after_model_callback is not None and agent.before_model_callback is not None
+
+
+def test_claude_haiku_via_native_adk_integration():
+    from google.adk.models.anthropic_llm import AnthropicGenerateContentConfig, AnthropicLlm
+
+    settings = Settings(model="claude-haiku-5-5")
+    agent = CareerAgentFactory(settings, InstructionBuilder(StubProfiles()), PromptGuard()).create()
     assert isinstance(agent.model, AnthropicLlm) and agent.model.model == "claude-haiku-5-5"
     config = agent.generate_content_config
     assert isinstance(config, AnthropicGenerateContentConfig)
@@ -79,9 +85,9 @@ def test_default_model_is_claude_haiku_via_native_adk_integration():
 
 
 def test_credentials_follow_the_provider():
-    assert Settings.from_env({"ANTHROPIC_API_KEY": "x"}).has_credentials
-    assert not Settings.from_env({"GOOGLE_API_KEY": "x"}).has_credentials  # padrão é Claude
-    assert Settings.from_env({"CHAT_MODEL": "gemini-3.8-flash", "GOOGLE_API_KEY": "x"}).has_credentials
+    assert Settings.from_env({"GOOGLE_API_KEY": "x"}).has_credentials  # padrão é Gemini
+    assert not Settings.from_env({"ANTHROPIC_API_KEY": "x"}).has_credentials
+    assert Settings.from_env({"CHAT_MODEL": "claude-haiku-5-5", "ANTHROPIC_API_KEY": "x"}).has_credentials
     assert not Settings.from_env({}).has_credentials
 
 
