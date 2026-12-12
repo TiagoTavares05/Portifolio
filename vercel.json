@@ -1,0 +1,9 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "functions": {
+        "api/chat.py": {
+            "maxDuration": 30,
+            "excludeFiles": "{img/**,cv/**,css/**,js/**,data/**,index.html,node_modules/**,tests/**,scripts/**,.env*}"
+        }
+    }
+}

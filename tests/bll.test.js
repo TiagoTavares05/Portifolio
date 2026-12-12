@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { ContactMessage } from "../js/models/ContactMessage.js";
 import { Language } from "../js/models/Language.js";
 import { ContactService } from "../js/bll/ContactService.js";
+import { ChatService } from "../js/bll/ChatService.js";
 import { CyclicSequence } from "../js/bll/CyclicSequence.js";
 import { I18nService } from "../js/bll/I18nService.js";
 import { PlaybackSimulator } from "../js/bll/PlaybackSimulator.js";
@@ -154,5 +155,69 @@ describe("I18nService", () => {
         unsubscribe();
         await service.toggle();
         assert.deepEqual(seen, ["en"]);
+    });
+});
+
+
+describe("ChatService", () => {
+    const reply = (status, body) => async () => ({ ok: status < 400, status, json: async () => body });
+
+    test("valida mensagem vazia e longa sem chamar a API", async () => {
+        let calls = 0;
+        const service = new ChatService({ fetchImpl: async () => (calls++, null) });
+        assert.deepEqual(await service.ask("   "), { ok: false, error: ChatService.Errors.EMPTY });
+        assert.deepEqual(await service.ask("a".repeat(ChatService.MAX_MESSAGE_LENGTH + 1)), {
+            ok: false,
+            error: ChatService.Errors.TOO_LONG,
+        });
+        assert.equal(calls, 0);
+    });
+
+    test("envia histórico com assinatura e guarda a resposta", async () => {
+        const bodies = [];
+        const service = new ChatService({
+            fetchImpl: async (url, init) => {
+                assert.equal(url, "/api/chat");
+                assert.equal(init.headers["Content-Type"], "application/json");
+                bodies.push(JSON.parse(init.body));
+                return { ok: true, status: 200, json: async () => ({ reply: `r${bodies.length}`, sig: `s${bodies.length}` }) };
+            },
+        });
+        assert.deepEqual(await service.ask(" Oi "), { ok: true, reply: "r1" });
+        await service.ask("De novo");
+        assert.deepEqual(bodies[0], { message: "Oi", history: [] });
+        assert.deepEqual(bodies[1].history, [
+            { role: "user", text: "Oi" },
+            { role: "model", text: "r1", sig: "s1" },
+        ]);
+        assert.deepEqual(service.history.at(-1), { role: "model", text: "r2" });
+    });
+
+    test("repassa o código de erro do servidor e não grava no histórico", async () => {
+        const service = new ChatService({ fetchImpl: reply(429, { error: "rate_limited" }) });
+        assert.deepEqual(await service.ask("Oi"), { ok: false, error: "rate_limited" });
+        assert.deepEqual(service.history, []);
+    });
+
+    test("falha de rede vira erro 'network'", async () => {
+        const service = new ChatService({
+            fetchImpl: async () => {
+                throw new TypeError("offline");
+            },
+        });
+        assert.deepEqual(await service.ask("Oi"), { ok: false, error: ChatService.Errors.NETWORK });
+        assert.equal(service.isBusy, false);
+    });
+
+    test("limita o histórico enviado", async () => {
+        let last;
+        const service = new ChatService({
+            fetchImpl: async (_url, init) => {
+                last = JSON.parse(init.body);
+                return { ok: true, status: 200, json: async () => ({ reply: "ok", sig: "x" }) };
+            },
+        });
+        for (let i = 0; i < 10; i++) await service.ask(`q${i}`);
+        assert.equal(last.history.length, ChatService.MAX_HISTORY);
     });
 });

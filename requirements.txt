@@ -1,0 +1,4 @@
+# Dependências da Vercel Function em Python (api/chat.py).
+# Não liste fastapi/flask aqui: a Vercel trataria o projeto todo como app Python
+# e deixaria de servir o site estático.
+google-adk==2.16.1

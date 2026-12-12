@@ -174,5 +174,30 @@
             "unavailable": "Contact is unavailable right now. Please reach out via LinkedIn or email."
         }
     },
+    "chat": {
+        "open": "Chat with the AI assistant about Tiago",
+        "close": "Close chat",
+        "title": "Tiago's Assistant",
+        "subtitle": "Google ADK agent • Gemini",
+        "welcome": "Hi! I'm an AI agent built with Google ADK. Ask me about Tiago's experience, projects or certifications.",
+        "suggestion1": "What is Tiago's experience with AI agents?",
+        "suggestion2": "Which Google Cloud certifications does he hold?",
+        "suggestion3": "What projects has he built?",
+        "inputLabel": "Your question",
+        "placeholder": "Ask about Tiago's career...",
+        "send": "Send",
+        "typing": "Thinking...",
+        "disclaimer": "AI-generated answers based on Tiago's public profile; they may contain mistakes. Don't share personal data.",
+        "errors": {
+            "empty_message": "Type a question.",
+            "message_too_long": "Question too long (max. 600 characters).",
+            "rate_limited": "Too many questions in a row. Wait a few minutes and try again.",
+            "daily_limit": "The assistant reached today's limit. Reach Tiago through the contact form.",
+            "network": "Can't reach the assistant. Check your connection.",
+            "timeout": "The assistant took too long to answer. Please try again.",
+            "unavailable": "The assistant is unavailable right now. Please use the contact form.",
+            "unknown": "Something went wrong. Please try again shortly."
+        }
+    },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — AI Developer | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"
 }

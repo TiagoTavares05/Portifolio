@@ -15,6 +15,7 @@ import { SiteConfigRepository } from "./dal/SiteConfigRepository.js";
 import { PreferencesRepository } from "./dal/PreferencesRepository.js";
 import { I18nService } from "./bll/I18nService.js";
 import { ContactService } from "./bll/ContactService.js";
+import { ChatService } from "./bll/ChatService.js";
 import { DomTranslator } from "./ui/DomTranslator.js";
 import { MobileMenu } from "./ui/components/MobileMenu.js";
 import { ScrollSpy } from "./ui/components/ScrollSpy.js";
@@ -26,6 +27,7 @@ import { Typewriter } from "./ui/components/Typewriter.js";
 import { GameboyConsole } from "./ui/components/GameboyConsole.js";
 import { SpotifyPlayer } from "./ui/components/SpotifyPlayer.js";
 import { ContactForm } from "./ui/components/ContactForm.js";
+import { ChatWidget } from "./ui/components/ChatWidget.js";
 
 const dataSource = new StaticDataSource({
     "site.json": site,
@@ -96,6 +98,13 @@ class PortfolioApp {
         this.#mount(this.#doc.getElementById("formulario"), (el) =>
             new ContactForm(el, { service: this.#createContactService(config), i18n: this.#i18n })
         );
+        // O agente roda numa Vercel Function; abrindo o index.html direto (file://) não há API.
+        if (location.protocol.startsWith("http")) {
+            this.#mount(this.#doc.getElementById("chatWidget"), (el) => {
+                el.hidden = false;
+                return new ChatWidget(el, { service: new ChatService(), i18n: this.#i18n });
+            });
+        }
     }
 
     #createContactService(config) {

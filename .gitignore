@@ -31,3 +31,8 @@ coverage/
 
 # PDFs originais dos certificados (o site usa as imagens em img/)
 certified/
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/

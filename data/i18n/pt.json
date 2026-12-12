@@ -174,5 +174,30 @@
             "unavailable": "Contato indisponível no momento. Tente pelo LinkedIn ou e-mail."
         }
     },
+    "chat": {
+        "open": "Conversar com o assistente de IA sobre o Tiago",
+        "close": "Fechar chat",
+        "title": "Assistente do Tiago",
+        "subtitle": "Agente Google ADK • Gemini",
+        "welcome": "Oi! Sou um agente de IA feito com Google ADK. Pergunte sobre a experiência, os projetos ou as certificações do Tiago.",
+        "suggestion1": "Qual é a experiência do Tiago com agentes de IA?",
+        "suggestion2": "Quais certificações Google Cloud ele tem?",
+        "suggestion3": "Que projetos ele já fez?",
+        "inputLabel": "Sua pergunta",
+        "placeholder": "Pergunte sobre a carreira do Tiago...",
+        "send": "Enviar",
+        "typing": "Pensando...",
+        "disclaimer": "Respostas geradas por IA a partir do perfil público do Tiago; podem conter erros. Não envie dados pessoais.",
+        "errors": {
+            "empty_message": "Escreva uma pergunta.",
+            "message_too_long": "Pergunta muito longa (máx. 600 caracteres).",
+            "rate_limited": "Muitas perguntas seguidas. Espere alguns minutos e tente de novo.",
+            "daily_limit": "O assistente atingiu o limite de hoje. Fale com o Tiago pelo formulário de contato.",
+            "network": "Sem conexão com o assistente. Verifique sua internet.",
+            "timeout": "O assistente demorou demais para responder. Tente de novo.",
+            "unavailable": "O assistente está indisponível no momento. Use o formulário de contato.",
+            "unknown": "Algo deu errado. Tente de novo em instantes."
+        }
+    },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"
 }
