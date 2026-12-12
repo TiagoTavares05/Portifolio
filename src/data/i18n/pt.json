@@ -252,5 +252,9 @@
     "crowd": {
         "chant": "🔴⚪⚫ Tricolor! Tricolor! Ninguém cala esta torcida! 🔴⚪⚫"
     },
-    "footerFan": "Feito ao som de muito rock & metal, com coração tricolor e uma ocarina no bolso."
+    "footerFan": "Feito ao som de muito rock & metal, com coração tricolor e uma ocarina no bolso.",
+    "stage": {
+        "alt": "Ilustração de uma banda de metal mascarada tocando em um palco com luzes vermelhas",
+        "caption": "Encore: a banda mascarada no palco"
+    }
 }

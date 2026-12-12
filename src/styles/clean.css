@@ -136,6 +136,7 @@ section,
 
 .theme-morumbi::before,
 .theme-hyrule::before,
+.theme-show::before,
 .cabecalho::before {
     content: "";
     position: absolute;
@@ -148,7 +149,7 @@ section,
     pointer-events: none;
 }
 
-/* Hero: a foto do show (Slipknot, Knotfest) com véu escuro para o texto ficar legível. */
+/* Hero clean e minimalista: fundo sólido, só um brilho vermelho discreto atrás da foto. */
 .cabecalho {
     min-height: 100svh;
     padding: 7rem clamp(1.25rem, 5vw, 3rem) 4rem;
@@ -156,10 +157,60 @@ section,
 
 .cabecalho::before {
     background:
-        linear-gradient(90deg, rgba(15, 15, 17, 0.97) 0%, rgba(15, 15, 17, 0.86) 45%, rgba(15, 15, 17, 0.55) 100%),
-        linear-gradient(0deg, var(--ink) 0%, transparent 30%),
-        url("/img/bg-show.webp") center 35% / cover no-repeat;
+        radial-gradient(circle at 74% 48%, rgba(227, 36, 43, 0.12) 0%, transparent 38%),
+        var(--ink);
     transition: filter 0.3s ease;
+}
+
+/* Trajetória profissional: a foto do show (Slipknot, Knotfest) atrás dos cards. */
+.theme-show::before {
+    background:
+        linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.72) 18%, rgba(15, 15, 17, 0.8) 82%, var(--ink) 100%),
+        url("/img/bg-show.webp") center 35% / cover no-repeat;
+}
+
+.theme-show .secao-subtitulo {
+    color: #d6d6dc;
+}
+
+/* Palco com a banda mascarada (ilustração original) ao lado do backstage pass. */
+.encore {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    max-width: 1200px;
+    margin: 5rem auto 0;
+}
+
+.show-stage {
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 60px rgba(227, 36, 43, 0.15);
+    background: #12080a;
+}
+
+.show-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.show-stage figcaption {
+    padding: 0.7rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.encore .backstage-pass {
+    margin: 3rem auto 0;
 }
 
 body.is-encore .cabecalho::before {
@@ -268,19 +319,6 @@ body.is-encore .cabecalho::before {
     inset: -6%;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ff4a50, var(--red-deep) 70%);
-    z-index: -1;
-}
-
-.perfil-wrapper::after {
-    content: "";
-    position: absolute;
-    width: 32%;
-    height: 32%;
-    left: -14%;
-    bottom: -6%;
-    border-radius: 50%;
-    background: var(--red);
-    opacity: 0.85;
     z-index: -1;
 }
 
@@ -955,6 +993,11 @@ section {
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 960px) {
+    .encore {
+        grid-template-columns: 1fr;
+        margin-top: 3.5rem;
+    }
+
     .hero-content {
         grid-template-columns: 1fr;
         text-align: center;
@@ -988,8 +1031,15 @@ section {
 
     .cabecalho::before {
         background:
-            linear-gradient(180deg, rgba(15, 15, 17, 0.7) 0%, rgba(15, 15, 17, 0.9) 55%, var(--ink) 100%),
-            url("/img/bg-show-mobile.webp") center top / cover no-repeat;
+            radial-gradient(circle at 50% 22%, rgba(227, 36, 43, 0.12) 0%, transparent 45%),
+            var(--ink);
+    }
+
+    .theme-show::before {
+        background:
+            linear-gradient(180deg, var(--ink) 0%, rgba(15, 15, 17, 0.78) 10%, rgba(15, 15, 17, 0.9) 60%, var(--ink) 100%),
+            url("/img/bg-show-mobile.webp") center top / 100% auto no-repeat,
+            var(--ink);
     }
 
     /* Seção alta no celular: o desenho fica no topo (Triforce) e o resto é um gradiente verde. */

@@ -252,5 +252,9 @@
     "crowd": {
         "chant": "🔴⚪⚫ Tricolor! Tricolor! Nobody silences this crowd! 🔴⚪⚫"
     },
-    "footerFan": "Built to a soundtrack of rock & metal, with a tricolor heart and an ocarina in the pocket."
+    "footerFan": "Built to a soundtrack of rock & metal, with a tricolor heart and an ocarina in the pocket.",
+    "stage": {
+        "alt": "Illustration of a masked metal band playing on a stage with red lights",
+        "caption": "Encore: the masked band on stage"
+    }
 }
