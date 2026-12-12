@@ -1,4 +1,4 @@
-/** BLL — Afinação da guitarra do hero (padrão E, da 6ª para a 1ª corda) e utilidades de nota. */
+/** BLL — Afinação padrão da guitarra (usada no power chord do "bis") (padrão E, da 6ª para a 1ª corda) e utilidades de nota. */
 export const STANDARD_TUNING = Object.freeze([
     { name: "E2", frequency: 82.41 },
     { name: "A2", frequency: 110.0 },

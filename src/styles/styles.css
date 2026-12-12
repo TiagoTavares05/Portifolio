@@ -21,7 +21,6 @@
     --poke-yellow: #ffcb05;
     --gb-purple: #6d28d9;
     --gb-cyan: #38bdf8;
-    --spotify-green: #1db954;
 }
 
 /* Temas de Luz Ambiente no Body ao passar o mouse nos cards */
@@ -36,10 +35,6 @@ body[data-ambient="pokemon"] {
 body[data-ambient="gameboy"] {
     --ambient-1: #7c3aed;
     --ambient-2: #38bdf8;
-}
-body[data-ambient="spotify"] {
-    --ambient-1: #1db954;
-    --ambient-2: #059669;
 }
 body[data-ambient="gentrop"] {
     --ambient-1: #facc15;
@@ -74,7 +69,7 @@ body {
 }
 
 h1, h2, .nav-brand, .info-projetos, .info-exp {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Montserrat', sans-serif;
 }
 
 /* Fundo de Partículas Vermelho & Grade Neural */
@@ -558,7 +553,7 @@ section {
 }
 
 .metrica-valor {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 1.35rem;
     font-weight: 700;
     color: var(--secundaria);
@@ -688,7 +683,7 @@ section {
 }
 
 .cert-name {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 1.65rem;
     color: #ffffff;
     margin-bottom: 0.6rem;
@@ -814,7 +809,7 @@ section {
 }
 
 .specialist-info h4 {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 1.05rem;
     color: #ffffff;
     margin-bottom: 0.4rem;
@@ -1430,7 +1425,7 @@ section {
 }
 
 .gb-nintendo-badge {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 0.65rem;
     font-weight: 900;
     color: #e0e7ff;
@@ -1517,180 +1512,6 @@ section {
 .btn-gameboy:hover {
     background: linear-gradient(135deg, #38bdf8, #818cf8);
     color: #0f172a;
-}
-
-/* --------------------------------------------------------------------------
-   TEMA 3: SPOTIFY WEB APP (PLAYER DE ÁUDIO VERDE NEON)
-   -------------------------------------------------------------------------- */
-.theme-spotify {
-    background: linear-gradient(180deg, #0f291e 0%, #121212 45%, #09090b 100%);
-    border: 2px solid rgba(29, 185, 84, 0.45);
-    box-shadow: 0 10px 30px rgba(29, 185, 84, 0.12);
-}
-
-.theme-spotify:hover {
-    transform: translateY(-10px);
-    border-color: var(--spotify-green);
-    box-shadow: 0 18px 42px rgba(29, 185, 84, 0.35);
-}
-
-.spotify-topbar {
-    padding: 0.7rem 1.1rem;
-    background: rgba(0, 0, 0, 0.45);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--spotify-green);
-}
-
-.spotify-live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.eq-bars {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 12px;
-}
-
-.eq-bars i {
-    display: inline-block;
-    width: 3px;
-    background: var(--spotify-green);
-    border-radius: 2px;
-    animation: eqBounce 0.9s ease-in-out infinite alternate;
-}
-.eq-bars i:nth-child(1) { height: 5px; animation-delay: 0.1s; }
-.eq-bars i:nth-child(2) { height: 12px; animation-delay: 0.3s; }
-.eq-bars i:nth-child(3) { height: 7px; animation-delay: 0.2s; }
-.eq-bars i:nth-child(4) { height: 10px; animation-delay: 0.4s; }
-
-.eq-bars.paused i {
-    animation-play-state: paused;
-    height: 3px !important;
-}
-
-.spotify-quality {
-    background: rgba(29, 185, 84, 0.18);
-    padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.65rem;
-}
-
-.spotify-cover-wrap {
-    position: relative;
-    height: 180px;
-    overflow: hidden;
-}
-
-.spotify-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.spotify-floating-play {
-    position: absolute;
-    bottom: 12px;
-    right: 14px;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--spotify-green);
-    color: #000000;
-    border: none;
-    font-size: 1rem;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-    transition: transform 0.25s ease, background 0.25s ease;
-}
-
-.spotify-floating-play:hover {
-    transform: scale(1.1);
-    background: #22c55e;
-}
-
-.spotify-title {
-    color: #ffffff;
-    font-size: 1.3rem;
-}
-
-.spotify-artist {
-    font-size: 0.8rem;
-    color: #a1a1aa;
-    margin-bottom: 0.75rem;
-}
-
-.spotify-player-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 0.9rem;
-}
-
-.sp-time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: #a1a1aa;
-}
-
-.sp-track {
-    flex: 1;
-    height: 5px;
-    background: #27272a;
-    border-radius: 999px;
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.sp-fill {
-    width: 45%;
-    height: 100%;
-    background: var(--spotify-green);
-    border-radius: 999px;
-}
-
-.sp-thumb {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #ffffff;
-    margin-left: -5px;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
-}
-
-.spotify-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 0.9rem;
-}
-
-.spotify-tags span {
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    background: rgba(29, 185, 84, 0.14);
-    color: #86efac;
-    border: 1px solid rgba(29, 185, 84, 0.35);
-}
-
-.btn-spotify {
-    background: var(--spotify-green);
-    color: #052e16;
-}
-
-.btn-spotify:hover {
-    background: #4ade80;
-    color: #000000;
 }
 
 /* --------------------------------------------------------------------------
@@ -2311,7 +2132,7 @@ body.modal-open {
     border-radius: 999px;
     background: linear-gradient(135deg, var(--primaria), var(--secundaria));
     color: #fff;
-    font-family: "Orbitron", sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 700;
     font-size: 1rem;
     letter-spacing: 1px;
@@ -2365,7 +2186,7 @@ body.modal-open {
 .chat-title {
     display: block;
     color: var(--text-main);
-    font-family: "Orbitron", sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-size: 0.95rem;
 }
 

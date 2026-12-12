@@ -33,20 +33,10 @@
         "ctaCvPt": "📄 Currículo (PT-BR)",
         "ctaCvEn": "🌐 Resume (EN)",
         "ctaAgent": "Converse com meu Agente de IA",
-        "tour": "AI ENGINEER WORLD TOUR · 2026",
-        "guitarHint": "Passe o mouse (ou o dedo) nas cordas. Ligue o som 🔇 no topo para ouvir.",
-        "powerChord": "⚡ Power chord",
-        "strings": {
-            "s0": "Corda 6 (Mi grave)",
-            "s1": "Corda 5 (Lá)",
-            "s2": "Corda 4 (Ré)",
-            "s3": "Corda 3 (Sol)",
-            "s4": "Corda 2 (Si)",
-            "s5": "Corda 1 (Mi agudo)"
-        }
+        "tour": "AI ENGINEER · GOOGLE CLOUD CERTIFIED"
     },
     "about": {
-        "tag": "FAIXA 01 — PERFIL & TRAJETÓRIA",
+        "tag": "01 — PERFIL & TRAJETÓRIA",
         "title": "Sobre Mim",
         "subtitle": "Desenvolvedor de IA & Arquitetura de Agentes no Google Cloud",
         "p1": "Sou <strong>Desenvolvedor de IA</strong> na <strong>Gentrop</strong> e graduando em Sistemas de Informação pela UNISANTA, certificado oficialmente pelo Google Cloud como <strong>Professional Cloud Architect</strong>, <strong>Generative AI Leader</strong> e <strong>Partner Specialist em Gemini Enterprise (Agent Development &amp; Deployment)</strong>.",
@@ -56,7 +46,7 @@
         "metric3": "Inglês Avançado & Vivência Bilíngue"
     },
     "certs": {
-        "tag": "FAIXA 02 — CREDENCIAIS OFICIAIS VERIFICADAS",
+        "tag": "02 — CREDENCIAIS OFICIAIS",
         "title": "Certificações Google Cloud",
         "subtitle": "Reconhecimento oficial em IA Generativa, Arquitetura de Agentes e Implantação Corporativa",
         "validity": "Válido: Nov 2026 – Nov 2029",
@@ -78,7 +68,7 @@
         "pcaAlt": "Certificado Google Cloud Professional Cloud Architect - Tiago Tavares"
     },
     "exp": {
-        "tag": "FAIXA 03 — TRAJETÓRIA & IMPACTO",
+        "tag": "03 — TRAJETÓRIA & IMPACTO",
         "title": "Experiência Profissional",
         "subtitle": "Cada etapa com sua identidade e evolução técnica",
         "gentrop": {
@@ -110,7 +100,7 @@
         }
     },
     "skills": {
-        "tag": "FAIXA 04 — ECOSSISTEMA TÉCNICO",
+        "tag": "04 — ECOSSISTEMA TÉCNICO",
         "title": "Stack & Habilidades",
         "python": "Core IA",
         "adk": "Multi-Agentes",
@@ -136,7 +126,7 @@
         }
     },
     "projects": {
-        "tag": "FAIXA 05 — LABORATÓRIO CRIATIVO & ENGENHARIA",
+        "tag": "05 — LABORATÓRIO CRIATIVO",
         "title": "Meus Projetos",
         "subtitle": "Passe o mouse ou interaja com cada card — cada projeto tem seu próprio universo visual",
         "poke": {
@@ -161,12 +151,6 @@
                 "> [DICA]: CLIQUE EM 'START' PARA VER O REPOSITÓRIO!"
             ]
         },
-        "spotify": {
-            "desc": "Aplicação web interativa integrada à <strong>Spotify Web API</strong> para exploração de artistas, faixas, playlists e métricas musicais em tempo real, aplicando autenticação segura, consumo assíncrono de APIs REST e design escuro inspirado no player oficial.",
-            "cta": "🎧 Ouvir Código no GitHub ↗",
-            "play": "Tocar animação",
-            "pause": "Pausar animação"
-        },
         "adk": {
             "badge": "✦ PROJETOS CORPORATIVOS & IA",
             "status": "GCP • EM PRODUÇÃO",
@@ -179,7 +163,7 @@
         }
     },
     "contact": {
-        "tag": "BIS — VAMOS CONVERSAR?",
+        "tag": "06 — VAMOS CONVERSAR?",
         "title": "Entre em Contato",
         "subtitle": "Disponível para conexões, projetos de IA e oportunidades como Desenvolvedor de IA / AI Engineer",
         "nameLabel": "Seu Nome ou Empresa",
@@ -225,14 +209,14 @@
     },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader",
     "sound": {
-        "turnOn": "Ligar sons (guitarra e ocarina)",
+        "turnOn": "Ligar sons da ocarina",
         "turnOff": "Desligar sons"
     },
     "pass": {
         "title": "BACKSTAGE PASS",
         "access": "ACESSO TOTAL",
         "name": "Tiago Tavares",
-        "role": "AI Engineer · Guitarra base",
+        "role": "AI Engineer · Fã de rock & metal",
         "loves": "Rock & Metal · São Paulo FC · Pokémon · Zelda",
         "setlist": "SETLIST",
         "seat": "SETOR",

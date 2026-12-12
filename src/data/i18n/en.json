@@ -33,20 +33,10 @@
         "ctaCvPt": "📄 CV (PT-BR)",
         "ctaCvEn": "🌐 Resume (EN)",
         "ctaAgent": "Chat with my AI Agent",
-        "tour": "AI ENGINEER WORLD TOUR · 2026",
-        "guitarHint": "Hover (or swipe) across the strings. Turn on sound 🔇 at the top to hear it.",
-        "powerChord": "⚡ Power chord",
-        "strings": {
-            "s0": "String 6 (low E)",
-            "s1": "String 5 (A)",
-            "s2": "String 4 (D)",
-            "s3": "String 3 (G)",
-            "s4": "String 2 (B)",
-            "s5": "String 1 (high E)"
-        }
+        "tour": "AI ENGINEER · GOOGLE CLOUD CERTIFIED"
     },
     "about": {
-        "tag": "TRACK 01 — PROFILE & JOURNEY",
+        "tag": "01 — PROFILE & JOURNEY",
         "title": "About Me",
         "subtitle": "AI Developer & Agent Architecture on Google Cloud",
         "p1": "I'm an <strong>AI Developer</strong> at <strong>Gentrop</strong> and an Information Systems undergraduate at UNISANTA, officially certified by Google Cloud as a <strong>Professional Cloud Architect</strong>, <strong>Generative AI Leader</strong> and <strong>Partner Specialist in Gemini Enterprise (Agent Development &amp; Deployment)</strong>.",
@@ -56,7 +46,7 @@
         "metric3": "Advanced English & Bilingual Experience"
     },
     "certs": {
-        "tag": "TRACK 02 — VERIFIED OFFICIAL CREDENTIALS",
+        "tag": "02 — OFFICIAL CREDENTIALS",
         "title": "Google Cloud Certifications",
         "subtitle": "Official recognition in Generative AI, Agent Architecture and Enterprise Deployment",
         "validity": "Valid: Nov 2026 – Nov 2029",
@@ -78,7 +68,7 @@
         "pcaAlt": "Google Cloud Professional Cloud Architect certificate - Tiago Tavares"
     },
     "exp": {
-        "tag": "TRACK 03 — JOURNEY & IMPACT",
+        "tag": "03 — JOURNEY & IMPACT",
         "title": "Work Experience",
         "subtitle": "Each step with its own identity and technical growth",
         "gentrop": {
@@ -110,7 +100,7 @@
         }
     },
     "skills": {
-        "tag": "TRACK 04 — TECH ECOSYSTEM",
+        "tag": "04 — TECH ECOSYSTEM",
         "title": "Stack & Skills",
         "python": "AI Core",
         "adk": "Multi-Agent",
@@ -136,7 +126,7 @@
         }
     },
     "projects": {
-        "tag": "TRACK 05 — CREATIVE LAB & ENGINEERING",
+        "tag": "05 — CREATIVE LAB",
         "title": "My Projects",
         "subtitle": "Hover over or interact with each card — every project has its own visual universe",
         "poke": {
@@ -161,12 +151,6 @@
                 "> [TIP]: PRESS 'START' TO SEE THE REPOSITORY!"
             ]
         },
-        "spotify": {
-            "desc": "Interactive web app integrated with the <strong>Spotify Web API</strong> to explore artists, tracks, playlists and music metrics in real time, using secure authentication, asynchronous REST API calls and a dark design inspired by the official player.",
-            "cta": "🎧 Listen to the Code on GitHub ↗",
-            "play": "Play animation",
-            "pause": "Pause animation"
-        },
         "adk": {
             "badge": "✦ ENTERPRISE & AI PROJECTS",
             "status": "GCP • IN PRODUCTION",
@@ -179,7 +163,7 @@
         }
     },
     "contact": {
-        "tag": "ENCORE — LET'S TALK?",
+        "tag": "06 — LET'S TALK?",
         "title": "Get in Touch",
         "subtitle": "Open to connections, AI projects and opportunities as an AI Developer / AI Engineer",
         "nameLabel": "Your Name or Company",
@@ -225,14 +209,14 @@
     },
     "footer": "© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — AI Developer | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader",
     "sound": {
-        "turnOn": "Turn on sounds (guitar and ocarina)",
+        "turnOn": "Turn on ocarina sounds",
         "turnOff": "Turn off sounds"
     },
     "pass": {
         "title": "BACKSTAGE PASS",
         "access": "ALL ACCESS",
         "name": "Tiago Tavares",
-        "role": "AI Engineer · Rhythm guitar",
+        "role": "AI Engineer · Rock & metal fan",
         "loves": "Rock & Metal · São Paulo FC · Pokémon · Zelda",
         "setlist": "SETLIST",
         "seat": "SECTION",

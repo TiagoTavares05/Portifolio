@@ -43,7 +43,6 @@ Detalhes confidenciais de clientes não são divulgados.
 ## Projetos pessoais
 - Pokédex do clima: aplicação em Python que liga o clima real de uma cidade (OpenWeather API) ao universo Pokémon (PokeAPI), guardando treinadores e Pokémons em SQLite com SQLAlchemy e python-dotenv.
 - AI Pokédex Game Boy: uma Pokédex interativa com visual de Game Boy clássico, onde se conversa em linguagem natural com um agente de IA (Gemini + PokeAPI) sobre estatísticas, fraquezas e estratégias.
-- Explorador Spotify: aplicação web integrada à Spotify Web API para explorar artistas, faixas, playlists e métricas, com autenticação segura e consumo assíncrono de APIs REST.
 - Este portfólio: site estático em HTML, CSS e JavaScript organizado em camadas (DAL, BLL e UI), bilíngue (PT/EN), publicado na Vercel, com este assistente feito em Google ADK.
 Os códigos estão no GitHub: github.com/TiagoTavares05
 

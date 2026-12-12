@@ -19,8 +19,7 @@
     "dependencies": {
         "@fontsource/inter": "^5.3.1",
         "@fontsource/jetbrains-mono": "^5.3.1",
-        "@fontsource/metal-mania": "^5.3.1",
-        "@fontsource/orbitron": "^5.3.1",
+        "@fontsource/montserrat": "^5.3.1",
         "@fontsource/press-start-2p": "^5.3.1"
     },
     "devDependencies": {

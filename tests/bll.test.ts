@@ -8,7 +8,6 @@ import { ChatService } from "../src/bll/ChatService";
 import { CyclicSequence } from "../src/bll/CyclicSequence";
 import { I18nService } from "../src/bll/I18nService";
 import type { Dictionary } from "../src/dal/TranslationRepository";
-import { PlaybackSimulator } from "../src/bll/PlaybackSimulator";
 import { interpolate } from "../src/bll/template";
 
 describe("ContactMessage", () => {
@@ -80,18 +79,6 @@ describe("CyclicSequence", () => {
         assert.equal(seq.next(), undefined);
         seq.reset(["x"]);
         assert.equal(seq.next(), "x");
-    });
-});
-
-describe("PlaybackSimulator", () => {
-    test("pausa sem avançar e avança ao voltar a tocar", () => {
-        const playback = new PlaybackSimulator({ initialProgress: 45, durationSeconds: 225 });
-        assert.equal(playback.currentTime, "01:41");
-        assert.equal(playback.toggle(), false);
-        assert.equal(playback.progress, 45);
-        assert.equal(playback.toggle(), true);
-        assert.equal(playback.progress, 70);
-        assert.equal(playback.duration, "03:45");
     });
 });
 

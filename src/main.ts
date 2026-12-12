@@ -5,14 +5,14 @@
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
-import "@fontsource/orbitron/700.css";
-import "@fontsource/orbitron/900.css";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/montserrat/800.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "@fontsource/press-start-2p/400.css";
-import "@fontsource/metal-mania/400.css";
 import "./styles/styles.css";
-import "./styles/backstage.css";
+import "./styles/clean.css";
 
 import site from "./data/site.json";
 import pt from "./data/i18n/pt.json";
@@ -37,9 +37,7 @@ import { CertificateViewer } from "./ui/components/CertificateViewer";
 import { LanguageSwitcher } from "./ui/components/LanguageSwitcher";
 import { SoundToggle } from "./ui/components/SoundToggle";
 import { Typewriter } from "./ui/components/Typewriter";
-import { GuitarStage } from "./ui/components/GuitarStage";
 import { GameboyConsole } from "./ui/components/GameboyConsole";
-import { SpotifyPlayer } from "./ui/components/SpotifyPlayer";
 import { ContactForm } from "./ui/components/ContactForm";
 import { ChatWidget } from "./ui/components/ChatWidget";
 import { OcarinaPanel } from "./ui/components/OcarinaPanel";
@@ -102,7 +100,6 @@ class PortfolioApp {
         this.#mount(doc.getElementById("certModal"), (el) =>
             new CertificateViewer(el, { triggers: [...doc.querySelectorAll<HTMLElement>("[data-cert-open]")] })
         );
-        const guitar = this.#mount(doc.querySelector(".guitar-stage"), (el) => new GuitarStage(el, { sound: this.#sound }));
 
         // 2) Dados (traduções + configuração) carregados em paralelo.
         this.#i18n.onChange(() => this.#translator.apply());
@@ -122,7 +119,6 @@ class PortfolioApp {
             new Typewriter(el, { i18n: this.#i18n, intervalMs: config?.typewriter?.intervalMs })
         );
         this.#mount(doc.querySelector(".theme-gameboy"), (el) => new GameboyConsole(el, { i18n: this.#i18n }));
-        this.#mount(doc.querySelector(".theme-spotify"), (el) => new SpotifyPlayer(el, { i18n: this.#i18n }));
         this.#mount(doc.getElementById("formulario"), (el) =>
             new ContactForm(el, { service: this.#createContactService(config), i18n: this.#i18n })
         );
@@ -130,14 +126,11 @@ class PortfolioApp {
         // 4) Easter eggs: ocarina → Lua (Zelda), torcida (SPFC) e bis (rock).
         const moon = this.#mount(doc.body, (el) => new MoonMode(el, { i18n: this.#i18n }));
         const crowd = this.#mount(doc.body, (el) => new CrowdCelebration(el, { i18n: this.#i18n }));
-        const stage = this.#mount(doc.body, (el) => new StageLights(el));
+        const stage = this.#mount(doc.body, (el) => new StageLights(el, { sound: this.#sound }));
         const onSong = (song: Song): void => {
             if (song.id === "moon") moon?.toggle();
             else if (song.id === "crowd") crowd?.celebrate();
-            else if (song.id === "rock") {
-                stage?.encore();
-                guitar?.powerChord();
-            }
+            else if (song.id === "rock") stage?.encore();
         };
         this.#mount(doc.getElementById("ocarina"), (el) => new OcarinaPanel(el, { sound: this.#sound, i18n: this.#i18n, onSong }));
 
