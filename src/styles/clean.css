@@ -456,10 +456,10 @@ section {
 /* Espada no pedestal, no canto do cabeçalho (fica sempre visível, fora dos cards). */
 .master-sword {
     position: absolute;
-    top: clamp(1.5rem, 4vw, 3rem);
+    top: clamp(1rem, 3vw, 2rem);
     right: clamp(0.5rem, 4vw, 3rem);
     width: auto;
-    height: clamp(150px, 24vw, 320px);
+    height: clamp(150px, 17vw, 250px);
     pointer-events: none;
     filter: drop-shadow(0 0 24px rgba(159, 227, 255, 0.35));
 }
