@@ -33,6 +33,7 @@
                 <li><a href="#habilidade" class="menu-link" data-i18n="nav.stack">Stack</a></li>
                 <li><a href="#projetos" class="menu-link" data-i18n="nav.projects">Projetos</a></li>
                 <li><a href="#contatos" class="menu-link" data-i18n="nav.contact">Contato</a></li>
+                <li class="menu-item-agent" data-chat-only hidden><a href="#agente" class="nav-agent-link" data-chat-open data-i18n="nav.agent">✦ Agente ADK</a></li>
             </ul>
             <div class="nav-actions">
                 <button type="button" class="lang-switch" hidden aria-label="Idioma: português. Mudar para inglês">
@@ -78,6 +79,12 @@
                 <p class="hero-bio" data-i18n-html="hero.bio">
                     Arquitetando e orquestrando agentes de Inteligência Artificial em <strong>Python</strong> no <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, servidores <strong>MCP</strong>, <strong>RAG</strong> e <strong>BigQuery</strong>).
                 </p>
+
+                <button type="button" class="btn-agent" data-chat-open data-chat-only hidden>
+                    <span class="btn-agent-dot" aria-hidden="true"></span>
+                    <span data-i18n="hero.ctaAgent">Converse com meu Agente de IA</span>
+                    <span class="btn-agent-tag">Google ADK</span>
+                </button>
 
                 <div class="hero-actions">
                     <a href="#projetos" class="btn-primary" data-i18n="hero.ctaProjects">Explorar Projetos</a>
@@ -705,6 +712,39 @@
     <footer class="rodape">
         <p data-i18n-html="footer">© 2026 <strong>Tiago Freitas dos Santos Tavares</strong> — Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader</p>
     </footer>
+
+    <!-- ASSISTENTE DE IA (Google ADK) — só aparece quando o site roda em http(s) -->
+    <aside class="chat-widget" id="chatWidget" hidden>
+        <div class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
+            <header class="chat-header">
+                <div>
+                    <strong class="chat-title" id="chatTitle" data-i18n="chat.title">Assistente do Tiago</strong>
+                    <span class="chat-subtitle" data-i18n="chat.subtitle">Agente Google ADK • Gemini</span>
+                </div>
+                <button type="button" class="chat-close" aria-label="Fechar chat" data-i18n-attr="aria-label:chat.close">✕</button>
+            </header>
+            <div class="chat-log" role="log" aria-live="polite">
+                <p class="chat-msg chat-msg--model" data-i18n="chat.welcome">Oi! Sou um agente de IA feito com Google ADK. Pergunte sobre a experiência, os projetos ou as certificações do Tiago.</p>
+                <div class="chat-suggestions">
+                    <button type="button" class="chat-chip" data-chat-suggestion data-i18n="chat.suggestion1">Qual é a experiência do Tiago com agentes de IA?</button>
+                    <button type="button" class="chat-chip" data-chat-suggestion data-i18n="chat.suggestion2">Quais certificações Google Cloud ele tem?</button>
+                    <button type="button" class="chat-chip" data-chat-suggestion data-i18n="chat.suggestion3">Que projetos ele já fez?</button>
+                </div>
+            </div>
+            <form class="chat-form" autocomplete="off">
+                <label class="sr-only" for="chatInput" data-i18n="chat.inputLabel">Sua pergunta</label>
+                <textarea id="chatInput" class="chat-input" rows="2" maxlength="600" placeholder="Pergunte sobre a carreira do Tiago..." data-i18n-attr="placeholder:chat.placeholder"></textarea>
+                <div class="chat-form-footer">
+                    <span class="chat-counter" aria-hidden="true">0/600</span>
+                    <button type="submit" class="chat-send" data-i18n="chat.send">Enviar</button>
+                </div>
+                <p class="chat-disclaimer" data-i18n="chat.disclaimer">Respostas geradas por IA a partir do perfil público do Tiago; podem conter erros. Não envie dados pessoais.</p>
+            </form>
+        </div>
+        <button type="button" class="chat-toggle" aria-controls="chatPanel" aria-expanded="false" aria-label="Conversar com o assistente de IA sobre o Tiago" data-i18n-attr="aria-label:chat.open">
+            <span aria-hidden="true">✦</span><span class="chat-toggle-label">AI</span>
+        </button>
+    </aside>
 
     <!-- MODAL DO CERTIFICADO OFICIAL GOOGLE CLOUD -->
     <div class="cert-modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" aria-hidden="true">

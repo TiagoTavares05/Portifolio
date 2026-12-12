@@ -26,7 +26,8 @@
       contact: "Contato",
       openMenu: "Abrir menu",
       closeMenu: "Fechar menu",
-      switchLanguage: "Idioma: portugu\xEAs. Mudar para ingl\xEAs"
+      switchLanguage: "Idioma: portugu\xEAs. Mudar para ingl\xEAs",
+      agent: "\u2726 Agente ADK"
     },
     hero: {
       photoAlt: "Foto de Tiago Tavares",
@@ -43,7 +44,8 @@
       bio: "Arquitetando e orquestrando agentes de Intelig\xEAncia Artificial em <strong>Python</strong> no <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, servidores <strong>MCP</strong>, <strong>RAG</strong> e <strong>BigQuery</strong>).",
       ctaProjects: "Explorar Projetos",
       ctaCvPt: "\u{1F4C4} Curr\xEDculo (PT-BR)",
-      ctaCvEn: "\u{1F310} Resume (EN)"
+      ctaCvEn: "\u{1F310} Resume (EN)",
+      ctaAgent: "Converse com meu Agente de IA"
     },
     about: {
       tag: "// PERFIL & TRAJET\xD3RIA",
@@ -187,6 +189,32 @@
         unavailable: "Contato indispon\xEDvel no momento. Tente pelo LinkedIn ou e-mail."
       }
     },
+    chat: {
+      open: "Conversar com o assistente de IA sobre o Tiago",
+      close: "Fechar chat",
+      title: "Assistente do Tiago",
+      subtitle: "Agente Google ADK \u2022 Gemini",
+      welcome: "Oi! Sou um agente de IA feito com Google ADK. Pergunte sobre a experi\xEAncia, os projetos ou as certifica\xE7\xF5es do Tiago.",
+      suggestion1: "Qual \xE9 a experi\xEAncia do Tiago com agentes de IA?",
+      suggestion2: "Quais certifica\xE7\xF5es Google Cloud ele tem?",
+      suggestion3: "Que projetos ele j\xE1 fez?",
+      inputLabel: "Sua pergunta",
+      placeholder: "Pergunte sobre a carreira do Tiago...",
+      send: "Enviar",
+      typing: "Pensando...",
+      disclaimer: "Respostas geradas por IA a partir do perfil p\xFAblico do Tiago; podem conter erros. N\xE3o envie dados pessoais.",
+      errors: {
+        empty_message: "Escreva uma pergunta.",
+        message_too_long: "Pergunta muito longa (m\xE1x. 600 caracteres).",
+        rate_limited: "Muitas perguntas seguidas. Espere alguns minutos e tente de novo.",
+        daily_limit: "O assistente atingiu o limite de hoje. Fale com o Tiago pelo formul\xE1rio de contato.",
+        network: "Sem conex\xE3o com o assistente. Verifique sua internet.",
+        timeout: "O assistente demorou demais para responder. Tente de novo.",
+        unavailable: "O assistente est\xE1 indispon\xEDvel no momento. Use o formul\xE1rio de contato.",
+        unknown: "Algo deu errado. Tente de novo em instantes.",
+        busy: "Muita gente perguntando agora. Tente de novo em um minuto."
+      }
+    },
     footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 Desenvolvedor de IA | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"
   };
 
@@ -206,7 +234,8 @@
       contact: "Contact",
       openMenu: "Open menu",
       closeMenu: "Close menu",
-      switchLanguage: "Language: English. Switch to Portuguese"
+      switchLanguage: "Language: English. Switch to Portuguese",
+      agent: "\u2726 ADK Agent"
     },
     hero: {
       photoAlt: "Photo of Tiago Tavares",
@@ -223,7 +252,8 @@
       bio: "Designing and orchestrating Artificial Intelligence agents in <strong>Python</strong> on <strong>Google Cloud Platform</strong> (ADK, Agent Platform, Gemini Enterprise, <strong>MCP</strong> servers, <strong>RAG</strong> and <strong>BigQuery</strong>).",
       ctaProjects: "Explore Projects",
       ctaCvPt: "\u{1F4C4} CV (PT-BR)",
-      ctaCvEn: "\u{1F310} Resume (EN)"
+      ctaCvEn: "\u{1F310} Resume (EN)",
+      ctaAgent: "Chat with my AI Agent"
     },
     about: {
       tag: "// PROFILE & JOURNEY",
@@ -365,6 +395,32 @@
         messageRequired: "Please write a message.",
         messageTooLong: "Message must be at most 1000 characters.",
         unavailable: "Contact is unavailable right now. Please reach out via LinkedIn or email."
+      }
+    },
+    chat: {
+      open: "Chat with the AI assistant about Tiago",
+      close: "Close chat",
+      title: "Tiago's Assistant",
+      subtitle: "Google ADK agent \u2022 Gemini",
+      welcome: "Hi! I'm an AI agent built with Google ADK. Ask me about Tiago's experience, projects or certifications.",
+      suggestion1: "What is Tiago's experience with AI agents?",
+      suggestion2: "Which Google Cloud certifications does he hold?",
+      suggestion3: "What projects has he built?",
+      inputLabel: "Your question",
+      placeholder: "Ask about Tiago's career...",
+      send: "Send",
+      typing: "Thinking...",
+      disclaimer: "AI-generated answers based on Tiago's public profile; they may contain mistakes. Don't share personal data.",
+      errors: {
+        empty_message: "Type a question.",
+        message_too_long: "Question too long (max. 600 characters).",
+        rate_limited: "Too many questions in a row. Wait a few minutes and try again.",
+        daily_limit: "The assistant reached today's limit. Reach Tiago through the contact form.",
+        network: "Can't reach the assistant. Check your connection.",
+        timeout: "The assistant took too long to answer. Please try again.",
+        unavailable: "The assistant is unavailable right now. Please use the contact form.",
+        unknown: "Something went wrong. Please try again shortly.",
+        busy: "Lots of questions right now. Please try again in a minute."
       }
     },
     footer: "\xA9 2026 <strong>Tiago Freitas dos Santos Tavares</strong> \u2014 AI Developer | Google Cloud Certified Professional Cloud Architect &amp; Generative AI Leader"
@@ -655,6 +711,138 @@
       const text = interpolate(template, { name: contact.name, message: contact.message });
       const url = `https://wa.me/${this.#phoneNumber}?text=${encodeURIComponent(text)}`;
       return { ok: true, url };
+    }
+  };
+
+  // js/bll/ChatService.js
+  var ChatService = class _ChatService {
+    static MAX_MESSAGE_LENGTH = 600;
+    static MAX_HISTORY = 8;
+    static Errors = Object.freeze({
+      EMPTY: "empty_message",
+      TOO_LONG: "message_too_long",
+      BUSY: "busy",
+      NETWORK: "network",
+      TIMEOUT: "timeout",
+      RATE_LIMITED: "rate_limited",
+      DAILY_LIMIT: "daily_limit",
+      UNAVAILABLE: "unavailable",
+      UNKNOWN: "unknown"
+    });
+    /** Tempo máximo de espera no navegador (o servidor desiste em ~25 s). */
+    static REQUEST_TIMEOUT_MS = 35e3;
+    /** Espera antes de repetir uma falha de rede (uma única vez). */
+    static NETWORK_RETRY_DELAY_MS = 1200;
+    /** Códigos que a UI sabe mostrar como vieram do servidor. */
+    static #DISPLAYED = /* @__PURE__ */ new Set(["empty_message", "message_too_long", "rate_limited", "daily_limit", "timeout", "unavailable", "busy"]);
+    #endpoint;
+    #fetch;
+    #sleep;
+    #timeoutMs;
+    #getLanguage;
+    #history = [];
+    #busy = false;
+    /**
+     * @param {{ endpoint?: string, fetchImpl?: typeof fetch, sleep?: (ms: number) => Promise<void>, timeoutMs?: number, getLanguage?: () => string | undefined }} [options]
+     *   getLanguage: idioma atual do site ("pt" | "en"); o agente responde nele.
+     */
+    constructor({
+      endpoint = "/api/chat",
+      fetchImpl = globalThis.fetch?.bind(globalThis),
+      sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+      timeoutMs = _ChatService.REQUEST_TIMEOUT_MS,
+      getLanguage = () => void 0
+    } = {}) {
+      this.#endpoint = endpoint;
+      this.#fetch = fetchImpl;
+      this.#sleep = sleep;
+      this.#timeoutMs = timeoutMs;
+      this.#getLanguage = getLanguage;
+    }
+    get isBusy() {
+      return this.#busy;
+    }
+    /** Cópia do histórico (role "user" | "model"). */
+    get history() {
+      return this.#history.map(({ role, text }) => ({ role, text }));
+    }
+    /** @returns {string | null} código de erro ou null se válida */
+    validate(text) {
+      const message = String(text ?? "").trim();
+      if (!message) return _ChatService.Errors.EMPTY;
+      if (message.length > _ChatService.MAX_MESSAGE_LENGTH) return _ChatService.Errors.TOO_LONG;
+      return null;
+    }
+    /**
+     * Converte qualquer resposta de erro (JSON do servidor, HTML de proxy, status solto)
+     * num código que a UI sabe mostrar. Nunca devolve um código desconhecido.
+     */
+    static toDisplayError(status, data) {
+      const code = typeof data?.error === "string" ? data.error : "";
+      if (_ChatService.#DISPLAYED.has(code)) return code;
+      if (status === 429) return _ChatService.Errors.RATE_LIMITED;
+      if (status === 504) return _ChatService.Errors.TIMEOUT;
+      if (status === 502 || status === 503) return _ChatService.Errors.BUSY;
+      if (status === 404 || status === 405) return _ChatService.Errors.UNAVAILABLE;
+      return _ChatService.Errors.UNKNOWN;
+    }
+    /** @returns {Promise<{ ok: true, reply: string } | { ok: false, error: string }>} */
+    async ask(text) {
+      const error = this.validate(text);
+      if (error) return { ok: false, error };
+      if (this.#busy) return { ok: false, error: _ChatService.Errors.BUSY };
+      const message = String(text).trim();
+      this.#busy = true;
+      try {
+        let result = await this.#post(message, this.#history.slice(-_ChatService.MAX_HISTORY));
+        if (result.kind === "network") {
+          await this.#sleep(_ChatService.NETWORK_RETRY_DELAY_MS);
+          result = await this.#post(message, this.#history.slice(-_ChatService.MAX_HISTORY));
+        }
+        if (result.kind === "error" && result.data?.error === "invalid_history") {
+          this.#history = [];
+          result = await this.#post(message, []);
+        }
+        if (result.kind === "network") return { ok: false, error: _ChatService.Errors.NETWORK };
+        if (result.kind === "timeout") return { ok: false, error: _ChatService.Errors.TIMEOUT };
+        if (result.kind === "error") return { ok: false, error: _ChatService.toDisplayError(result.status, result.data) };
+        const { reply, sig } = result.data;
+        this.#history.push({ role: "user", text: message }, { role: "model", text: reply, sig });
+        this.#history = this.#history.slice(-_ChatService.MAX_HISTORY);
+        return { ok: true, reply };
+      } finally {
+        this.#busy = false;
+      }
+    }
+    /** Uma chamada HTTP, classificada em ok | error | network | timeout. Nunca lança. */
+    async #post(message, history) {
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), this.#timeoutMs) : null;
+      try {
+        const response = await this.#fetch(this.#endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, history, lang: this.#language() }),
+          signal: controller?.signal
+        });
+        const data = await response.json().catch(() => ({}));
+        if (response.ok && typeof data?.reply === "string" && data.reply) return { kind: "ok", data };
+        return { kind: "error", status: response.status, data };
+      } catch (error) {
+        return { kind: error?.name === "AbortError" ? "timeout" : "network" };
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+    #language() {
+      try {
+        return this.#getLanguage() === "en" ? "en" : "pt";
+      } catch {
+        return "pt";
+      }
+    }
+    reset() {
+      this.#history = [];
     }
   };
 
@@ -1248,6 +1436,111 @@
     }
   };
 
+  // js/ui/components/ChatWidget.js
+  var ChatWidget = class extends Component {
+    #service;
+    #i18n;
+    #toggle;
+    #panel;
+    #log;
+    #form;
+    #input;
+    #counter;
+    #send;
+    #triggers;
+    /**
+     * @param {{ service: import("../../bll/ChatService.js").ChatService, i18n: any, triggers?: Element[] }} deps
+     *   triggers: botões fora do widget que abrem o chat (navbar, topo do site).
+     */
+    constructor(root, { service, i18n, triggers = [] }) {
+      super(root);
+      this.#triggers = triggers;
+      this.#service = service;
+      this.#i18n = i18n;
+      this.#toggle = this.$(".chat-toggle");
+      this.#panel = this.$(".chat-panel");
+      this.#log = this.$(".chat-log");
+      this.#form = this.$(".chat-form");
+      this.#input = this.$(".chat-input");
+      this.#counter = this.$(".chat-counter");
+      this.#send = this.$(".chat-send");
+    }
+    mount() {
+      if (this.#input) this.#input.maxLength = this.#service.constructor.MAX_MESSAGE_LENGTH;
+      this.listen(this.#toggle, "click", () => this.#setOpen(this.#panel.hidden));
+      this.#triggers.forEach(
+        (trigger) => this.listen(trigger, "click", (event) => {
+          event.preventDefault();
+          this.#setOpen(true);
+        })
+      );
+      this.listen(this.$(".chat-close"), "click", () => this.#setOpen(false));
+      this.listen(this.root, "keydown", (event) => {
+        if (event.key === "Escape" && !this.#panel.hidden) this.#setOpen(false);
+      });
+      this.listen(this.#form, "submit", (event) => {
+        event.preventDefault();
+        this.#ask(this.#input.value);
+      });
+      this.listen(this.#input, "keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          this.#form.requestSubmit();
+        }
+      });
+      this.listen(this.#input, "input", () => this.#updateCounter());
+      this.$$("[data-chat-suggestion]").forEach(
+        (button) => this.listen(button, "click", () => this.#ask(button.textContent))
+      );
+      this.#updateCounter();
+      return this;
+    }
+    #setOpen(open) {
+      this.#panel.hidden = !open;
+      this.#toggle.setAttribute("aria-expanded", String(open));
+      this.root.classList.toggle("is-open", open);
+      if (open) this.#input.focus();
+      else this.#toggle.focus();
+    }
+    async #ask(rawText) {
+      const text = String(rawText ?? "").trim();
+      const invalid = this.#service.validate(text);
+      if (invalid || this.#service.isBusy) return;
+      this.$(".chat-suggestions")?.setAttribute("hidden", "");
+      this.#append("user", text);
+      this.#input.value = "";
+      this.#updateCounter();
+      this.#setBusy(true);
+      const typing = this.#append("model", this.#i18n.t("chat.typing"), "is-typing");
+      const result = await this.#service.ask(text);
+      typing.remove();
+      this.#setBusy(false);
+      if (result.ok) {
+        this.#append("model", result.reply);
+      } else {
+        const key = `chat.errors.${result.error}`;
+        this.#append("error", this.#i18n.has(key) ? this.#i18n.t(key) : this.#i18n.t("chat.errors.unknown"));
+      }
+      this.#input.focus();
+    }
+    #append(role, text, extraClass = "") {
+      const bubble = this.root.ownerDocument.createElement("p");
+      bubble.className = `chat-msg chat-msg--${role} ${extraClass}`.trim();
+      bubble.textContent = text;
+      this.#log.append(bubble);
+      this.#log.scrollTop = this.#log.scrollHeight;
+      return bubble;
+    }
+    #setBusy(busy) {
+      this.#send.disabled = busy;
+      this.#log.setAttribute("aria-busy", String(busy));
+    }
+    #updateCounter() {
+      if (!this.#counter) return;
+      this.#counter.textContent = `${this.#input.value.length}/${this.#input.maxLength}`;
+    }
+  };
+
   // js/app.js
   var dataSource = new StaticDataSource({
     "site.json": site_default,
@@ -1312,6 +1605,17 @@
         this.#doc.getElementById("formulario"),
         (el) => new ContactForm(el, { service: this.#createContactService(config), i18n: this.#i18n })
       );
+      if (location.protocol.startsWith("http")) {
+        this.#mount(this.#doc.getElementById("chatWidget"), (el) => {
+          el.hidden = false;
+          this.#doc.querySelectorAll("[data-chat-only]").forEach((node) => node.hidden = false);
+          return new ChatWidget(el, {
+            service: new ChatService({ getLanguage: () => this.#i18n.language?.code }),
+            i18n: this.#i18n,
+            triggers: [...this.#doc.querySelectorAll("[data-chat-open]")]
+          });
+        });
+      }
     }
     #createContactService(config) {
       try {
