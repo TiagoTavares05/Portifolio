@@ -137,6 +137,7 @@ section,
 .theme-morumbi::before,
 .theme-hyrule::before,
 .theme-show::before,
+.theme-dusk::before,
 .cabecalho::before {
     content: "";
     position: absolute;
@@ -160,6 +161,43 @@ section,
         radial-gradient(circle at 74% 48%, rgba(227, 36, 43, 0.12) 0%, transparent 38%),
         var(--ink);
     transition: filter 0.3s ease;
+}
+
+/* Certificações: céu roxo do fim do mundo — máscara tribal numa ponta, lua de frente na outra
+   e um viajante com a máscara no meio, embaixo dos cards (arte original, homenagem). */
+.theme-dusk {
+    padding-bottom: clamp(200px, 22vw, 320px);
+}
+
+.theme-dusk::before {
+    background:
+        linear-gradient(180deg, var(--ink) 0%, transparent 8%, transparent 92%, var(--ink) 100%),
+        url("/img/dusk-mask.svg") left -2vw top 90px / clamp(170px, 24vw, 400px) auto no-repeat,
+        url("/img/dusk-moon.svg") right -3vw top 60px / clamp(190px, 28vw, 460px) auto no-repeat,
+        url("/img/dusk-hero.svg") center bottom / clamp(220px, 24vw, 340px) auto no-repeat,
+        url("/img/bg-dusk.svg") center / cover no-repeat,
+        #1a0a2a;
+}
+
+.theme-dusk .section-tag {
+    color: #c9a2ff;
+}
+
+.theme-dusk .section-header {
+    text-align: center;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.theme-dusk .secao-titulo::after {
+    left: 50%;
+    transform: translateX(-50%);
+    background: #b58cff;
+}
+
+.theme-dusk .secao-subtitulo {
+    color: #ddd0f0;
 }
 
 /* Trajetória profissional: a foto do show (Slipknot, Knotfest) atrás dos cards. */
@@ -1033,6 +1071,20 @@ body.is-sword-awake .master-sword {
         background:
             radial-gradient(circle at 50% 22%, rgba(227, 36, 43, 0.12) 0%, transparent 45%),
             var(--ink);
+    }
+
+    .theme-dusk::before {
+        background:
+            linear-gradient(180deg, var(--ink) 0%, transparent 6%, transparent 94%, var(--ink) 100%),
+            url("/img/dusk-mask.svg") left -24px top 12px / 96px auto no-repeat,
+            url("/img/dusk-moon.svg") right -24px top 8px / 110px auto no-repeat,
+            url("/img/dusk-hero.svg") center bottom / 220px auto no-repeat,
+            url("/img/bg-dusk.svg") center / cover no-repeat,
+            #1a0a2a;
+    }
+
+    .theme-dusk {
+        padding-top: 7rem;
     }
 
     .theme-show::before {
